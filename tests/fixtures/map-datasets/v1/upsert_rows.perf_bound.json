@@ -1,0 +1,55 @@
+{
+  "id": "upsert_rows.perf_bound",
+  "layer": "handler",
+  "tool": "upsert_rows",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ]
+    },
+    "fillRows": 10000
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "rows": [
+        {
+          "key": "extra",
+          "values": {
+            "project": "z"
+          }
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "This table is full: it may hold at most 10000 rows on this plan. Nothing was written. Make room by deleting rows (delete_rows, which only the map's owner can do), then push again."
+  },
+  "note": "the 10 000 performance bound refuses a new key with usage enforcement off and no plan granted"
+}

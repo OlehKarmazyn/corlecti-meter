@@ -1,0 +1,18 @@
+{
+  "id": "list_datasets.malformed_board_id",
+  "layer": "handler",
+  "tool": "list_datasets",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111"
+  },
+  "request": {
+    "arguments": {
+      "boardId": "my map"
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "MCP error -32602: Input validation error: Invalid arguments for tool list_datasets: \"my map\" is neither an id nor a handle. Copy the uuid a read hands back, or the owner's handle as list_boards and get_board print it — lower case: \"map\", \"map/block\", or \"block\" inside a call that names its map. Never pass a title or a ref here. Nothing was looked up and nothing was changed. at boardId"
+  },
+  "note": "a non-uuid boardId is refused with Map's own sentence"
+}

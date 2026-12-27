@@ -1,0 +1,91 @@
+{
+  "id": "query_dataset.bad_value",
+  "layer": "handler",
+  "tool": "query_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "key": "r1",
+          "values": {
+            "project": "alpha",
+            "model": "opus",
+            "cost": 3,
+            "day": "2026-09-02"
+          }
+        },
+        {
+          "key": "r2",
+          "values": {
+            "project": "alpha",
+            "model": "opus",
+            "cost": 4,
+            "day": "2026-09-03"
+          }
+        },
+        {
+          "key": "r3",
+          "values": {
+            "project": "beta",
+            "model": "opus",
+            "cost": 5,
+            "day": "2026-09-04"
+          }
+        },
+        {
+          "key": "r4",
+          "values": {
+            "project": "beta",
+            "model": "sonnet",
+            "cost": 9,
+            "day": "2026-09-04"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "query": {
+        "where": {
+          "col": "cost",
+          "op": "eq",
+          "value": "abc"
+        }
+      }
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "The query used a value that column cannot take: a wrong type, a null, an empty or oversize list, or a range with its ends reversed. Read the column's type with describe_dataset and send a value of that type. A datetime is \"2026-12-01T09:00:00Z\", or \"2026-12-01T09:00\" and \"2026-12-01\" read in the query's timezone (else the table's); a key is a non-empty string. It failed on column cost."
+  },
+  "note": "a value a column cannot take is refused"
+}

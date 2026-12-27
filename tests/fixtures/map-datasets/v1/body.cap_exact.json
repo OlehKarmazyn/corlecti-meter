@@ -1,0 +1,15 @@
+{
+  "id": "body.cap_exact",
+  "layer": "body",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "kind": "stream",
+    "bytes": 4194304
+  },
+  "expect": {
+    "ok": true,
+    "bytes": 4194304
+  },
+  "note": "a body of exactly 4 MiB is admitted"
+}

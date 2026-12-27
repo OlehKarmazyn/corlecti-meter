@@ -1,0 +1,37 @@
+{
+  "schema": "corlecti-meter/status@1",
+  "generatedAt": "2026-10-09T12:00:00.000Z",
+  "today": {
+    "cost_usd": 12.34,
+    "requests": 40,
+    "prompts": 6,
+    "tokens": { "input": 1200, "output": 850000, "cache_read": 4000000, "cache_write": 90000 }
+  },
+  "last7": {
+    "cost_usd": 80.12,
+    "requests": 300,
+    "prompts": 40,
+    "tokens": { "input": 9000, "output": 1234567, "cache_read": 30000000, "cache_write": 700000 }
+  },
+  "last30": {
+    "cost_usd": 300,
+    "requests": 1200,
+    "prompts": 160,
+    "tokens": { "input": 40000, "output": 12000000, "cache_read": 120000000, "cache_write": 2500000 }
+  },
+  "lastIngestAt": "2026-10-09T10:00:00.000Z",
+  "lastPublishAt": "2026-10-09T11:00:00.000Z",
+  "rateLimit": null,
+  "valueMultiple": 3.5,
+  "mapUrl": "https://map.example.test/board/board-a",
+  "targets": [
+    {
+      "name": "default",
+      "mapUrl": "https://map.example.test/board/board-a",
+      "lastPublishAt": "2026-10-09T11:00:00.000Z",
+      "lastRun": { "at": "2026-10-09T11:00:00.000Z", "outcome": "ok" },
+      "projects": [{ "name": "app", "cost30": 200, "on": true }]
+    }
+  ],
+  "warnings": []
+}

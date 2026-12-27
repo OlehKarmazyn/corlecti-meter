@@ -1,0 +1,273 @@
+{
+  "mixed": {
+    "add": [
+      {
+        "row": {
+          "key": "2026-10-03|testhost|claude_code|alpha|opus",
+          "values": {
+            "date": "2026-10-03",
+            "host": "testhost",
+            "tool": "claude_code",
+            "project": "alpha",
+            "model": "opus",
+            "requests": 2,
+            "input": 20,
+            "output": 40,
+            "cache_read": 3,
+            "cache_write": 4,
+            "unpriced_tokens": 0,
+            "cost_usd": 200,
+            "cost_logged_usd": null,
+            "cost_basis": "logged"
+          }
+        },
+        "hash": "7b46c7b404ba8144ac6251675c804a0172403b1d79f7f69e43411b07db2d4c8e",
+        "day": "2026-10-03",
+        "counts": {
+          "requests": 2,
+          "input": 20,
+          "output": 40,
+          "cacheRead": 3,
+          "cacheWrite": 4,
+          "prompts": null
+        }
+      },
+      {
+        "row": {
+          "key": "2026-10-04|testhost|claude_code|alpha|opus",
+          "values": {
+            "date": "2026-10-04",
+            "host": "testhost",
+            "tool": "claude_code",
+            "project": "alpha",
+            "model": "opus",
+            "requests": 1,
+            "input": 10,
+            "output": 20,
+            "cache_read": 3,
+            "cache_write": 4,
+            "unpriced_tokens": 0,
+            "cost_usd": 100,
+            "cost_logged_usd": null,
+            "cost_basis": "logged"
+          }
+        },
+        "hash": "c9c3eec0be9a90cb95b122847276268a7f9fd561fee61d0fa918a6266cd6b53c",
+        "day": "2026-10-04",
+        "counts": {
+          "requests": 1,
+          "input": 10,
+          "output": 20,
+          "cacheRead": 3,
+          "cacheWrite": 4,
+          "prompts": null
+        }
+      }
+    ],
+    "change": [
+      {
+        "row": {
+          "key": "2026-10-02|testhost|claude_code|alpha|opus",
+          "values": {
+            "date": "2026-10-02",
+            "host": "testhost",
+            "tool": "claude_code",
+            "project": "alpha",
+            "model": "opus",
+            "requests": 8,
+            "input": 80,
+            "output": 160,
+            "cache_read": 3,
+            "cache_write": 4,
+            "unpriced_tokens": 0,
+            "cost_usd": 800,
+            "cost_logged_usd": null,
+            "cost_basis": "logged"
+          }
+        },
+        "hash": "3d013b13cad98d17ff74d640eed5110ab3f4d3fd9657fbc1ea3de12c0566f750",
+        "day": "2026-10-02",
+        "counts": {
+          "requests": 8,
+          "input": 80,
+          "output": 160,
+          "cacheRead": 3,
+          "cacheWrite": 4,
+          "prompts": null
+        }
+      }
+    ],
+    "unchanged": ["2026-10-01|testhost|claude_code|alpha|opus"],
+    "remove": ["2026-10-04|testhost|claude_code|gone|opus"],
+    "refused": [],
+    "deferred": []
+  },
+  "lowered": {
+    "add": [],
+    "change": [],
+    "unchanged": ["2026-10-01|testhost|claude_code|alpha|opus"],
+    "remove": [],
+    "refused": [
+      {
+        "date": "2026-10-02",
+        "reason": "a changed row would lower what the table holds (requests, input, output); the row is not sent; run `meter publish --allow-shrink` to overwrite"
+      },
+      {
+        "date": "2026-10-04",
+        "reason": "the rows now built for this date hold less than the table's (requests, input, output, cache_read, cache_write); the table keeps its rows; run `meter publish --allow-shrink` to replace them"
+      }
+    ],
+    "deferred": []
+  },
+  "rebuilding": {
+    "add": [
+      {
+        "row": {
+          "key": "2026-10-03|testhost|claude_code|alpha|opus",
+          "values": {
+            "date": "2026-10-03",
+            "host": "testhost",
+            "tool": "claude_code",
+            "project": "alpha",
+            "model": "opus",
+            "requests": 2,
+            "input": 20,
+            "output": 40,
+            "cache_read": 3,
+            "cache_write": 4,
+            "unpriced_tokens": 0,
+            "cost_usd": 200,
+            "cost_logged_usd": null,
+            "cost_basis": "logged"
+          }
+        },
+        "hash": "7b46c7b404ba8144ac6251675c804a0172403b1d79f7f69e43411b07db2d4c8e",
+        "day": "2026-10-03",
+        "counts": {
+          "requests": 2,
+          "input": 20,
+          "output": 40,
+          "cacheRead": 3,
+          "cacheWrite": 4,
+          "prompts": null
+        }
+      }
+    ],
+    "change": [
+      {
+        "row": {
+          "key": "2026-10-02|testhost|claude_code|alpha|opus",
+          "values": {
+            "date": "2026-10-02",
+            "host": "testhost",
+            "tool": "claude_code",
+            "project": "alpha",
+            "model": "opus",
+            "requests": 8,
+            "input": 80,
+            "output": 160,
+            "cache_read": 3,
+            "cache_write": 4,
+            "unpriced_tokens": 0,
+            "cost_usd": 800,
+            "cost_logged_usd": null,
+            "cost_basis": "logged"
+          }
+        },
+        "hash": "3d013b13cad98d17ff74d640eed5110ab3f4d3fd9657fbc1ea3de12c0566f750",
+        "day": "2026-10-02",
+        "counts": {
+          "requests": 8,
+          "input": 80,
+          "output": 160,
+          "cacheRead": 3,
+          "cacheWrite": 4,
+          "prompts": null
+        }
+      }
+    ],
+    "unchanged": ["2026-10-01|testhost|claude_code|alpha|opus"],
+    "remove": [],
+    "refused": [],
+    "deferred": ["2026-10-04"]
+  },
+  "limits": {
+    "add": [
+      {
+        "row": {
+          "key": "2026-10-14|testhost",
+          "values": {
+            "week_end": "2026-10-14",
+            "host": "testhost",
+            "percent": 41
+          }
+        },
+        "hash": "a3de40d0ca799a7d3086c62a44def612a13f63ba106237bdad8ab596d013b504",
+        "day": "2026-10-14",
+        "counts": {
+          "requests": null,
+          "input": null,
+          "output": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "prompts": null
+        }
+      }
+    ],
+    "change": [
+      {
+        "row": {
+          "key": "2026-10-07|testhost",
+          "values": {
+            "week_end": "2026-10-07",
+            "host": "testhost",
+            "percent": 18
+          }
+        },
+        "hash": "86f1c884f00a546f4af16dfa815c5be32cde2d3a4db6717e8c3f45bf67729d34",
+        "day": "2026-10-07",
+        "counts": {
+          "requests": null,
+          "input": null,
+          "output": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "prompts": null
+        }
+      }
+    ],
+    "unchanged": [],
+    "remove": [],
+    "refused": [],
+    "deferred": []
+  },
+  "limitsNow": {
+    "add": [
+      {
+        "row": {
+          "key": "current|seven_day",
+          "values": {
+            "fetched_at": "current",
+            "window": "seven_day",
+            "percent": 41
+          }
+        },
+        "hash": "af1f7f0bea00039e07c3a601268252810441cb0fb90e14baf5141aaaab541157",
+        "day": "current",
+        "counts": {
+          "requests": null,
+          "input": null,
+          "output": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "prompts": null
+        }
+      }
+    ],
+    "change": [],
+    "unchanged": [],
+    "remove": [],
+    "refused": [],
+    "deferred": []
+  }
+}

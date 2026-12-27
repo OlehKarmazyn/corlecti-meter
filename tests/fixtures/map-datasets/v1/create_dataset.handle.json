@@ -1,0 +1,65 @@
+{
+  "id": "create_dataset.handle",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111"
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "handle": "spend"
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "datasetId": "$uuid:dataset",
+      "blockId": "$uuid:block",
+      "schemaVersion": "d2e7af138eea",
+      "columns": [
+        {
+          "id": "project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "type": "date"
+        }
+      ],
+      "handle": "spend"
+    }
+  },
+  "note": "handle names the table's home block under update_board handles' rules, and the reply names the word"
+}

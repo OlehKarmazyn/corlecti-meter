@@ -1,0 +1,63 @@
+name: Bug report
+description: Something Corlecti Meter does differently from what its docs say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An issue is public, and its edit history too. Before you paste any output, take out keys, tokens, home-directory paths, project names and board ids. Please attach no chat logs, config or `status.json`.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "15.2"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version (`node -v`)
+      placeholder: v22.15.0
+    validations:
+      required: true
+  - type: input
+    id: meter
+    attributes:
+      label: Meter version (`corlecti-meter --version`, or the commit when built from source)
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version (`claude --version`)
+      description: Its log format changes between versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran, in order.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error message, and the lines of `corlecti-meter doctor` that are marked `!` (not `--all`), with keys, tokens, paths, project names and board ids removed.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I have read the whole text, also what an agent wrote for me, and it holds nothing private.
+          required: true

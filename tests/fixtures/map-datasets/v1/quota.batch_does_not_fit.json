@@ -1,0 +1,78 @@
+{
+  "id": "quota.batch_does_not_fit",
+  "layer": "quota",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "calls": [
+      {
+        "id": 1,
+        "name": "list_datasets"
+      },
+      {
+        "id": 2,
+        "name": "describe_dataset"
+      },
+      {
+        "id": 3,
+        "name": "query_dataset"
+      }
+    ],
+    "quota": {
+      "dayUsed": 98,
+      "dayLimit": 100,
+      "weekUsed": 98,
+      "weekLimit": 500,
+      "dayResetsAt": "2026-10-20T00:00:00.000Z",
+      "weekResetsAt": "2026-10-26T00:00:00.000Z"
+    },
+    "enforced": true,
+    "resolved": true
+  },
+  "expect": {
+    "counted": 3,
+    "verdict": "refuse",
+    "body": [
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Corlecti Map MCP quota: this request carries 3 counted calls but only 2 calls remain today (98 of 100 used), so none of them ran. Resets 20 Oct 00:00 UTC. The daily and weekly quotas are separate."
+            }
+          ],
+          "isError": true
+        }
+      },
+      {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Corlecti Map MCP quota: this request carries 3 counted calls but only 2 calls remain today (98 of 100 used), so none of them ran. Resets 20 Oct 00:00 UTC. The daily and weekly quotas are separate."
+            }
+          ],
+          "isError": true
+        }
+      },
+      {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Corlecti Map MCP quota: this request carries 3 counted calls but only 2 calls remain today (98 of 100 used), so none of them ran. Resets 20 Oct 00:00 UTC. The daily and weekly quotas are separate."
+            }
+          ],
+          "isError": true
+        }
+      }
+    ]
+  },
+  "note": "a batch that does not fit is refused whole, each call answered, the sentence counts the counted calls"
+}

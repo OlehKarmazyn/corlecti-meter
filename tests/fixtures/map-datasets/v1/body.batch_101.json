@@ -1,0 +1,20 @@
+{
+  "id": "body.batch_101",
+  "layer": "body",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "kind": "batch",
+    "messages": 101
+  },
+  "expect": {
+    "refusal": "batch_too_long",
+    "answer": {
+      "status": 400,
+      "body": {
+        "error": "A batch may carry at most 100 messages. Send fewer calls per request."
+      }
+    }
+  },
+  "note": "a batch of 101 messages is refused uncounted (HTTP 400)"
+}

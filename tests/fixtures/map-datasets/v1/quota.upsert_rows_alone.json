@@ -1,0 +1,29 @@
+{
+  "id": "quota.upsert_rows_alone",
+  "layer": "quota",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "calls": [
+      {
+        "id": 1,
+        "name": "upsert_rows"
+      }
+    ],
+    "quota": {
+      "dayUsed": 100,
+      "dayLimit": 100,
+      "weekUsed": 120,
+      "weekLimit": 500,
+      "dayResetsAt": "2026-10-20T00:00:00.000Z",
+      "weekResetsAt": "2026-10-26T00:00:00.000Z"
+    },
+    "enforced": true,
+    "resolved": true
+  },
+  "expect": {
+    "counted": 0,
+    "verdict": "admit"
+  },
+  "note": "upsert_rows sent in a request of its own counts for nothing and is admitted even at an exhausted quota"
+}

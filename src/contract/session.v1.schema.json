@@ -1,0 +1,857 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "corlecti-meter/session@1",
+  "description": "What one session did with its time and money, with everything it started from a program. Printed by `meter session --json`; it stays on this Mac. Times are ISO UTC, _ms whole milliseconds, _usd to the cent, points to 0.1. Evolution is additive: ignore unknown fields.",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "timezone",
+    "logs_read_at",
+    "session",
+    "transcripts",
+    "use",
+    "windows",
+    "cost_outside_windows_usd",
+    "parts",
+    "models",
+    "step_minutes",
+    "steps",
+    "heaviest",
+    "time",
+    "turns",
+    "calls",
+    "waits",
+    "sleeps",
+    "background_without_end",
+    "errors",
+    "agents",
+    "runs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "corlecti-meter/session@1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "logs_read_at": {
+      "description": "When the logs of this Mac were last read to the end. Null: never, or the config does not read them.",
+      "type": ["string", "null"]
+    },
+    "session": {
+      "type": "object",
+      "required": ["session_id", "project", "host", "started_at", "started_by", "first_at", "last_at"],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "project": {
+          "description": "Display name, never a path.",
+          "type": "string"
+        },
+        "host": {
+          "description": "The label of the computer its logs came from; null: this one.",
+          "type": ["string", "null"]
+        },
+        "started_at": {
+          "type": ["string", "null"]
+        },
+        "started_by": {
+          "type": ["object", "null"],
+          "required": ["session_id", "via"],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "via": {
+              "type": "string"
+            }
+          }
+        },
+        "title": {
+          "description": "Only with --titles: the name of the session.",
+          "type": ["string", "null"]
+        },
+        "first_at": {
+          "description": "Of the requests of all of it.",
+          "type": ["string", "null"]
+        },
+        "last_at": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "transcripts": {
+      "type": "object",
+      "required": ["read", "missing"],
+      "properties": {
+        "read": {
+          "type": "integer"
+        },
+        "missing": {
+          "description": "Sessions of use.sessions whose transcript is gone or on another computer.",
+          "type": "integer"
+        }
+      }
+    },
+    "use": {
+      "type": "object",
+      "required": [
+        "cost_usd",
+        "points",
+        "requests",
+        "sessions",
+        "sub_agents",
+        "unpriced_tokens",
+        "compactions"
+      ],
+      "properties": {
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "points": {
+          "description": "All windows together: 100 is one whole window, so it can be more.",
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "sessions": {
+          "description": "Itself, and the sessions it started from a program that have a request.",
+          "type": "integer"
+        },
+        "sub_agents": {
+          "type": "integer"
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "compactions": {
+          "type": "integer"
+        }
+      }
+    },
+    "windows": {
+      "description": "The 5-hour windows that have a reading and work of it, oldest first.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["starts_at", "resets_at", "points", "share_pct", "cost_usd"],
+        "properties": {
+          "starts_at": {
+            "type": "string"
+          },
+          "resets_at": {
+            "type": "string"
+          },
+          "points": {
+            "description": "As in window@1, of the same sessions.",
+            "type": ["number", "null"]
+          },
+          "share_pct": {
+            "type": ["number", "null"]
+          },
+          "cost_usd": {
+            "type": ["number", "null"]
+          }
+        }
+      }
+    },
+    "cost_outside_windows_usd": {
+      "type": ["number", "null"]
+    },
+    "parts": {
+      "description": "The main thread and the sub-agents of the session asked for, and the sessions below it whole.",
+      "type": "object",
+      "required": ["main", "subagents", "runs"],
+      "properties": {
+        "main": {
+          "$ref": "#/$defs/part"
+        },
+        "subagents": {
+          "$ref": "#/$defs/part"
+        },
+        "runs": {
+          "$ref": "#/$defs/part"
+        }
+      }
+    },
+    "models": {
+      "description": "The most cost first.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "cost_usd", "requests"],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "cost_usd": {
+            "type": ["number", "null"]
+          },
+          "requests": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "step_minutes": {
+      "type": "integer"
+    },
+    "steps": {
+      "description": "A step without a request is left out.",
+      "type": "array",
+      "maxItems": 48,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "heaviest": {
+      "description": "The step with the highest cost. Null: no cost.",
+      "type": ["object", "null"],
+      "required": [
+        "from",
+        "cost_usd",
+        "points",
+        "main_usd",
+        "subagents_usd",
+        "runs_usd",
+        "to",
+        "requests",
+        "agents_at_once",
+        "model",
+        "cache"
+      ],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "points": {
+          "type": ["number", "null"]
+        },
+        "main_usd": {
+          "type": ["number", "null"]
+        },
+        "subagents_usd": {
+          "type": ["number", "null"]
+        },
+        "runs_usd": {
+          "type": ["number", "null"]
+        },
+        "to": {
+          "type": "string"
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "agents_at_once": {
+          "description": "Threads at work at one moment, at most. Null: no transcript.",
+          "type": ["integer", "null"]
+        },
+        "model": {
+          "type": "string"
+        },
+        "cache": {
+          "$ref": "#/$defs/cache"
+        }
+      }
+    },
+    "time": {
+      "description": "Null: a transcript that would tell is gone.",
+      "type": ["object", "null"],
+      "required": [
+        "span_ms",
+        "main_ms",
+        "subagents_ms",
+        "runs_ms",
+        "asked_ms",
+        "asleep_ms",
+        "between_ms",
+        "only_calls_ms",
+        "asked_untold"
+      ],
+      "properties": {
+        "span_ms": {
+          "description": "The sum of the six below, each moment in the first of them that fits.",
+          "type": "integer"
+        },
+        "main_ms": {
+          "type": "integer"
+        },
+        "subagents_ms": {
+          "type": "integer"
+        },
+        "runs_ms": {
+          "type": "integer"
+        },
+        "asked_ms": {
+          "type": "integer"
+        },
+        "asleep_ms": {
+          "type": "integer"
+        },
+        "between_ms": {
+          "description": "None of the others: the person, or nobody. The log does not say.",
+          "type": "integer"
+        },
+        "only_calls_ms": {
+          "description": "Beside the sum: a call runs and no thread waits for the model.",
+          "type": "integer"
+        },
+        "asked_untold": {
+          "description": "Beside the sum: calls a person allowed without the log saying when.",
+          "type": "object",
+          "required": ["calls", "ms"],
+          "properties": {
+            "calls": {
+              "type": "integer"
+            },
+            "ms": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "turns": {
+      "description": "From the store, of the session asked for alone.",
+      "type": "object",
+      "required": ["count", "worked_ms", "without_figure", "without_figure_ms", "answers", "answered_ms"],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "worked_ms": {
+          "description": "Claude Code's own figure, of the turns that have one.",
+          "type": "integer"
+        },
+        "without_figure": {
+          "type": "integer"
+        },
+        "without_figure_ms": {
+          "type": "integer"
+        },
+        "answers": {
+          "type": "integer"
+        },
+        "answered_ms": {
+          "type": "integer"
+        }
+      }
+    },
+    "calls": {
+      "type": ["object", "null"],
+      "required": [
+        "count",
+        "failed",
+        "refused",
+        "stopped",
+        "no_result",
+        "repeated",
+        "repeated_after_failure",
+        "over_minute",
+        "by_tool"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "refused": {
+          "type": "integer"
+        },
+        "stopped": {
+          "type": "integer"
+        },
+        "no_result": {
+          "type": "integer"
+        },
+        "repeated": {
+          "type": "integer"
+        },
+        "repeated_after_failure": {
+          "type": "integer"
+        },
+        "over_minute": {
+          "type": "integer"
+        },
+        "by_tool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool", "count", "failed", "refused", "repeated", "busy_ms"],
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "failed": {
+                "type": "integer"
+              },
+              "refused": {
+                "type": "integer"
+              },
+              "repeated": {
+                "type": "integer"
+              },
+              "busy_ms": {
+                "description": "The time at least one of them ran.",
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "waits": {
+      "description": "The longest calls of a minute or more.",
+      "type": ["array", "null"],
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/call"
+      }
+    },
+    "sleeps": {
+      "type": ["array", "null"],
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "ms", "on"],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "ms": {
+            "type": "integer"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "enum": ["command", "monitor", "wakeup"]
+            }
+          }
+        }
+      }
+    },
+    "background_without_end": {
+      "description": "Background commands and monitors whose end is not in the log.",
+      "type": ["integer", "null"]
+    },
+    "errors": {
+      "type": "object",
+      "required": ["count", "limit_hits", "by", "retry_ms", "only_errors"],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "limit_hits": {
+          "type": "integer"
+        },
+        "by": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["error", "status", "count"],
+            "properties": {
+              "error": {
+                "type": ["string", "null"]
+              },
+              "status": {
+                "type": ["integer", "null"]
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "retry_ms": {
+          "description": "The time of retried requests, added up over all agents: it can be longer than the clock. Null: not known.",
+          "type": ["integer", "null"]
+        },
+        "only_errors": {
+          "type": "object",
+          "required": ["turns", "ms"],
+          "properties": {
+            "turns": {
+              "type": "integer"
+            },
+            "ms": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "description": "Every sub-agent, those of the runs too, the most cost first. Those of the session asked for add up to parts.subagents.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent_id",
+          "session_id",
+          "type",
+          "started_at",
+          "last_at",
+          "active_ms",
+          "model",
+          "cost_usd",
+          "points",
+          "requests",
+          "cache",
+          "calls",
+          "failed"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": ["string", "null"]
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "last_at": {
+            "type": "string"
+          },
+          "active_ms": {
+            "type": ["integer", "null"]
+          },
+          "model": {
+            "type": "string"
+          },
+          "cost_usd": {
+            "description": "API-equivalent. Null: nothing of it has a price.",
+            "type": ["number", "null"]
+          },
+          "points": {
+            "description": "Its part of the 5-hour limits, an estimate. Null: none of its work was measured.",
+            "type": ["number", "null"]
+          },
+          "requests": {
+            "type": "integer"
+          },
+          "cache": {
+            "$ref": "#/$defs/cache"
+          },
+          "calls": {
+            "type": ["integer", "null"]
+          },
+          "failed": {
+            "type": ["integer", "null"]
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "project",
+          "host",
+          "started_at",
+          "started_by",
+          "first_at",
+          "last_at",
+          "active_ms",
+          "cost_usd",
+          "points",
+          "requests",
+          "sub_agents"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "project": {
+            "description": "Display name, never a path.",
+            "type": "string"
+          },
+          "host": {
+            "description": "The label of the computer its logs came from; null: this one.",
+            "type": ["string", "null"]
+          },
+          "started_at": {
+            "type": ["string", "null"]
+          },
+          "started_by": {
+            "type": ["object", "null"],
+            "required": ["session_id", "via"],
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "via": {
+                "type": "string"
+              }
+            }
+          },
+          "title": {
+            "description": "Only with --titles: the name of the session.",
+            "type": ["string", "null"]
+          },
+          "first_at": {
+            "type": "string"
+          },
+          "last_at": {
+            "type": "string"
+          },
+          "active_ms": {
+            "type": ["integer", "null"]
+          },
+          "cost_usd": {
+            "type": ["number", "null"]
+          },
+          "points": {
+            "type": ["number", "null"]
+          },
+          "requests": {
+            "type": "integer"
+          },
+          "sub_agents": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "call_list": {
+      "description": "Only with --calls: every call by its start.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "agent_id",
+          "tool",
+          "started_at",
+          "ms",
+          "queued_ms",
+          "asked",
+          "outcome",
+          "over_own_limit",
+          "repeated"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Null: the main thread.",
+            "type": ["string", "null"]
+          },
+          "tool": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "ms": {
+            "description": "How long it ran; 0: it never did (a question, a plan, a refusal); null: its end is not in the log.",
+            "type": ["integer", "null"]
+          },
+          "queued_ms": {
+            "description": "How long it was open before it ran; 0 when not known.",
+            "type": "integer"
+          },
+          "asked": {
+            "description": "told: a person was asked, and that time is not in ms. untold: one was, and ms may hold it. Null: nobody was.",
+            "enum": ["told", "untold", null]
+          },
+          "outcome": {
+            "enum": ["ok", "failed", "refused", "stopped", "no_result"]
+          },
+          "over_own_limit": {
+            "description": "It ran more than 30 s longer than its own timeout (10 minutes when it names none): the Mac may have been asleep.",
+            "type": "boolean"
+          },
+          "repeated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "streaks": {
+      "description": "Only with --calls: the longest runs of calls with no moment of a person between.",
+      "type": ["array", "null"],
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "ms", "calls", "failed", "repeated"],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "ms": {
+            "type": "integer"
+          },
+          "calls": {
+            "type": "integer"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "repeated": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "cache": {
+      "type": "object",
+      "required": [
+        "write_5m",
+        "write_1h",
+        "rewrites",
+        "rewritten_5m",
+        "rewritten_1h",
+        "rewritten_usd",
+        "rewarm_extra_usd"
+      ],
+      "properties": {
+        "write_5m": {
+          "type": "integer"
+        },
+        "write_1h": {
+          "type": "integer"
+        },
+        "rewrites": {
+          "description": "Requests that found the cache run out.",
+          "type": "integer"
+        },
+        "rewritten_5m": {
+          "description": "Tokens written again, by the cache that ran out.",
+          "type": "integer"
+        },
+        "rewritten_1h": {
+          "type": "integer"
+        },
+        "rewritten_usd": {
+          "description": "What writing them again cost: not what was lost.",
+          "type": ["number", "null"]
+        },
+        "rewarm_extra_usd": {
+          "description": "The same tokens at the write price less the read price: what cooling down cost.",
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["cost_usd", "points", "requests", "cache"],
+      "properties": {
+        "cost_usd": {
+          "description": "API-equivalent. Null: nothing of it has a price.",
+          "type": ["number", "null"]
+        },
+        "points": {
+          "description": "Its part of the 5-hour limits, an estimate. Null: none of its work was measured.",
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "cache": {
+          "$ref": "#/$defs/cache"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["from", "cost_usd", "points", "main_usd", "subagents_usd", "runs_usd"],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "points": {
+          "type": ["number", "null"]
+        },
+        "main_usd": {
+          "type": ["number", "null"]
+        },
+        "subagents_usd": {
+          "type": ["number", "null"]
+        },
+        "runs_usd": {
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "agent_id",
+        "tool",
+        "started_at",
+        "ms",
+        "queued_ms",
+        "asked",
+        "outcome",
+        "over_own_limit"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "agent_id": {
+          "description": "Null: the main thread.",
+          "type": ["string", "null"]
+        },
+        "tool": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "ms": {
+          "description": "How long it ran; 0: it never did (a question, a plan, a refusal); null: its end is not in the log.",
+          "type": ["integer", "null"]
+        },
+        "queued_ms": {
+          "description": "How long it was open before it ran; 0 when not known.",
+          "type": "integer"
+        },
+        "asked": {
+          "description": "told: a person was asked, and that time is not in ms. untold: one was, and ms may hold it. Null: nobody was.",
+          "enum": ["told", "untold", null]
+        },
+        "outcome": {
+          "enum": ["ok", "failed", "refused", "stopped", "no_result"]
+        },
+        "over_own_limit": {
+          "description": "It ran more than 30 s longer than its own timeout (10 minutes when it names none): the Mac may have been asleep.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

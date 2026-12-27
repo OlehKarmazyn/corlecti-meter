@@ -1,0 +1,11 @@
+#!/bin/sh
+# The privacy check before every commit (enable: git config core.hooksPath .githooks). Quiet when it passes.
+# The two folders exist only in the maintainer's copy; a clone without them checks the rest.
+set --
+for dir in internal plans; do
+  [ -e "$dir" ] && set -- "$@" --private "$dir"
+done
+out=$(scripts/privacy-check.sh "$@" 2>&1) && exit 0
+code=$?
+printf '%s\n' "$out" >&2
+exit "$code"

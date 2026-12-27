@@ -1,0 +1,46 @@
+{
+  "id": "update_dataset.not_enum",
+  "layer": "handler",
+  "tool": "update_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "enum",
+          "values": [
+            "open",
+            "done"
+          ]
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "addEnumValues": {
+        "id": "note",
+        "values": [
+          "x"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "That column is not an enum column, so no values can be added to it. Nothing was changed. Read the column types with describe_dataset and name an enum column."
+  },
+  "note": "addEnumValues on a column that is not an enum is refused without naming it"
+}

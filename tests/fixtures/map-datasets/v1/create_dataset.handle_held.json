@@ -1,0 +1,48 @@
+{
+  "id": "create_dataset.handle_held",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "parentBlock": "55555555-5555-4555-8555-555555555555",
+    "handle": {
+      "map": "household",
+      "word": "spend",
+      "blockId": "55555555-5555-4555-8555-555555555555"
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "handle": "spend"
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "\"spend\" is already the word of block 55555555-5555-4555-8555-555555555555. Nothing was created. Send another \"handle\", or create the table without one and move the word with update_board handles and \"move\": true."
+  },
+  "note": "a word another block holds is refused and no table is created"
+}

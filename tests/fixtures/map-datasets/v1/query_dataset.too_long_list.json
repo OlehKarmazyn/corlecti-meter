@@ -1,0 +1,102 @@
+{
+  "id": "query_dataset.too_long_list",
+  "layer": "handler",
+  "tool": "query_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "key": "r1",
+          "values": {
+            "project": "alpha",
+            "model": "opus",
+            "cost": 3,
+            "day": "2026-09-02"
+          }
+        },
+        {
+          "key": "r2",
+          "values": {
+            "project": "alpha",
+            "model": "opus",
+            "cost": 4,
+            "day": "2026-09-03"
+          }
+        },
+        {
+          "key": "r3",
+          "values": {
+            "project": "beta",
+            "model": "opus",
+            "cost": 5,
+            "day": "2026-09-04"
+          }
+        },
+        {
+          "key": "r4",
+          "values": {
+            "project": "beta",
+            "model": "sonnet",
+            "cost": 9,
+            "day": "2026-09-04"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "query": {
+        "groupBy": [
+          {
+            "col": "project"
+          },
+          {
+            "col": "model"
+          },
+          {
+            "col": "day"
+          }
+        ],
+        "measures": [
+          {
+            "fn": "count"
+          }
+        ]
+      }
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "query.groupBy takes at most 2. Nothing was run. Send a shorter list."
+  },
+  "note": "a list over its bound is told the bound, never the caller's value"
+}

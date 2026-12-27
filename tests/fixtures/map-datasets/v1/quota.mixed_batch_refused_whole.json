@@ -1,0 +1,61 @@
+{
+  "id": "quota.mixed_batch_refused_whole",
+  "layer": "quota",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "calls": [
+      {
+        "id": 1,
+        "name": "upsert_rows"
+      },
+      {
+        "id": 2,
+        "name": "list_datasets"
+      }
+    ],
+    "quota": {
+      "dayUsed": 100,
+      "dayLimit": 100,
+      "weekUsed": 120,
+      "weekLimit": 500,
+      "dayResetsAt": "2026-10-20T00:00:00.000Z",
+      "weekResetsAt": "2026-10-26T00:00:00.000Z"
+    },
+    "enforced": true,
+    "resolved": true
+  },
+  "expect": {
+    "counted": 1,
+    "verdict": "refuse",
+    "body": [
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Corlecti Map MCP quota reached: 100 of 100 calls today. Resets 20 Oct 00:00 UTC. The daily and weekly quotas are separate."
+            }
+          ],
+          "isError": true
+        }
+      },
+      {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Corlecti Map MCP quota reached: 100 of 100 calls today. Resets 20 Oct 00:00 UTC. The daily and weekly quotas are separate."
+            }
+          ],
+          "isError": true
+        }
+      }
+    ]
+  },
+  "note": "upsert_rows riding in a refused batch is answered with the batch's refusal; it is refused only because counted calls came with it"
+}

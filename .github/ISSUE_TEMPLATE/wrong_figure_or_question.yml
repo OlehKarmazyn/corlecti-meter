@@ -1,0 +1,33 @@
+name: A figure looks wrong, or a question
+description: A number that does not match what you expect, or something the docs do not answer.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Two answers that come up often: dollars are API prices and not your bill, and work on claude.ai counts in the limit percentage and is missing from the table. More in [Troubleshooting](https://github.com/OlehKarmazyn/corlecti-meter/blob/main/docs/troubleshooting.md).
+
+        An issue is public, and its edit history too. Please attach no chat logs, config or `status.json`, and take out paths and project names.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question, or the figure and where you see it
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: What you compare it with
+      description: For a figure. For example `/usage`, the Anthropic console or another tool, the same period, and what it says.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of Meter, Claude Code and macOS
+      description: "`corlecti-meter --version`, `claude --version`, `sw_vers -productVersion`"
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I have read the whole text, also what an agent wrote for me, and it holds nothing private.
+          required: true

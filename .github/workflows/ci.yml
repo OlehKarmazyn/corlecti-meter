@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # by hand: a push made while the repository was private ran nothing, and running it again would skip again
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    # Runs only in the public repository: a fork or a private copy of the tree spends no macOS minutes.
+    # GitHub compares the name without regard to case, so the second half keeps a private repository of that name out.
+    if: github.repository == 'OlehKarmazyn/corlecti-meter' && !github.event.repository.private
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        # the oldest Node of `engines` in package.json, the two long-term lines, and the newest one
+        node: ["22.15.0", "22", "24", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run gate
+      - run: scripts/check-docs.sh
+      - run: scripts/pack-smoke.sh
+
+  privacy:
+    # The tree holds no home path, private id or internal note (scripts/privacy-check.sh); Linux is enough for a grep.
+    if: github.repository == 'OlehKarmazyn/corlecti-meter' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/privacy-check.sh

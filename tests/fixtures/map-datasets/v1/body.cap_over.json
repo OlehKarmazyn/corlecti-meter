@@ -1,0 +1,20 @@
+{
+  "id": "body.cap_over",
+  "layer": "body",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "kind": "stream",
+    "bytes": 4194305
+  },
+  "expect": {
+    "ok": false,
+    "answer": {
+      "status": 413,
+      "body": {
+        "error": "The request body is larger than 4 MiB. Send the work in smaller calls; a larger map is sent as several apply_map calls."
+      }
+    }
+  },
+  "note": "a body one byte over 4 MiB is refused uncounted (HTTP 413)"
+}

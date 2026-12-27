@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corlecti Meter: one look</title>
+<meta name="claude:search" content="One 5-hour window of a Claude Code plan limit, or one session of Claude Code, as Corlecti Meter counted it: when it burned, what took it, what it cost at API prices, and what failed, was repeated or was waited for. A picture taken once; it does not change.">
+<style>
+/* the colours of Meter's own page */
+:root { color-scheme: light dark;
+--ground:light-dark(#eceef1,#0d1014); --surface:light-dark(#ffffff,#151a21); --raised:light-dark(#f6f7f9,#1c222b);
+--line:light-dark(#dce0e6,#2a313b); --control:light-dark(#7b8695,#6b7686); --text:light-dark(#14181e,#e8ebf0);
+--muted:light-dark(#55606e,#9ba4b1); --accent-mark:light-dark(#b87a10,#f0b34a); --past:light-dark(#1f766b,#6fb8ad);
+--ui:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 var(--ui); overflow-x: clip; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; display: grid; gap: 16px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+header { display: grid; gap: 8px; padding: 8px 0; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+section > * + * { margin-top: 12px; }
+.muted { color: var(--muted); }
+.lead { font-size: 18px; max-width: 70ch; overflow-wrap: anywhere; }
+.note { color: var(--muted); font-size: 14px; max-width: 80ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); }
+th, td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+tr:last-child td { border-bottom: 0; }
+.n { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.who { min-width: 150px; overflow-wrap: anywhere; }
+.who b { font-weight: 600; }
+summary { cursor: pointer; min-height: 32px; font-size: 14px; }
+:focus-visible { outline: 2px solid var(--accent-mark); outline-offset: 2px; }
+.plot { position: relative; margin-left: 44px; }
+.plot svg { display: block; width: 100%; height: 190px; overflow: visible; }
+.plot path { fill: none; vector-effect: non-scaling-stroke; }
+.grid { stroke: var(--line); stroke-width: 1; }
+.curve { stroke: var(--accent-mark); stroke-width: 2.5; }
+.gap { stroke: var(--accent-mark); stroke-width: 2; stroke-dasharray: 4 5; }
+.dot { stroke: var(--accent-mark); stroke-width: 8; stroke-linecap: round; }
+.y { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); }
+.y, .x span { font: 12px/1 var(--mono); color: var(--muted); }
+.x { display: flex; justify-content: space-between; margin: 8px 0 0 44px; }
+.costs { position: relative; height: 64px; margin: 12px 0 0 44px; border-bottom: 1px solid var(--control); }
+.costs i { position: absolute; bottom: 0; background: var(--past); border-right: 1px solid var(--surface); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; list-style: none; margin: 0; padding: 0; }
+.key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
+.strip { display: flex; gap: 2px; height: 34px; }
+.strip i { border-radius: 4px; min-width: 2px; }
+.main { background: var(--accent-mark); }
+.subagents { background: var(--past); }
+.runs { background: var(--control); }
+.asked { background: var(--text); }
+.asleep { background: var(--line); border: 1px solid var(--control); }
+.between { border: 1px dashed var(--control); }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 190px; padding-top: 26px; border-bottom: 1px solid var(--control); }
+.bars div { position: relative; flex: 1 1 0; max-width: 72px; height: 100%; display: flex; flex-direction: column-reverse; }
+.bars .top { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+.ends { display: flex; justify-content: space-between; max-width: none; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script type="application/json" id="meter-data"></script>
+<script>
+"use strict";
+{
+  // One look at one window or one session, drawn from the object above. The figures are the ones of corlecti-meter; nothing is
+  // counted here but places and widths. Every text that comes from the object goes through `esc`.
+  const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const usd = (value) => (value === null ? "n/a" : `$${value.toFixed(2)}`);
+  const share = (points) => (points === null ? "n/a" : `≈${points.toFixed(1)}%`);
+  const many = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+  const tokens = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
+  /** a figure that is nothing leaves its cell empty */
+  const some = (value, text) => (value === 0 ? "" : text(value));
+  const pct = (part, whole) => `${whole > 0 ? Math.round((part / whole) * 10000) / 100 : 0}%`;
+  const day = (at) => at.slice(0, 10);
+  const clock = (at) => at.slice(11);
+  const took = (ms) => {
+    const all = Math.round(ms / 1000);
+    const [h, min, s] = [Math.floor(all / 3600), Math.floor(all / 60) % 60, all % 60];
+    if (h > 0) return min > 0 ? `${h} h ${min} min` : `${h} h`;
+    if (min > 0) return s > 0 ? `${min} min ${s} s` : `${min} min`;
+    return `${s} s`;
+  };
+  const span = (from, to) => `${from} to ${day(from) === day(to) ? clock(to) : to}`;
+  /** `head`: the names of the columns, one with `*` holds figures; a cell is markup already */
+  const table = (head, rows) => {
+    const figure = head.map((name) => name.endsWith("*"));
+    const cells = (row) => row.map((cell, i) => `<td class="${figure[i] ? "n" : "who"}">${cell}</td>`).join("");
+    return `<div class="scroll"><table><thead><tr>${head.map((name) => `<th>${esc(name.replace("*", ""))}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${cells(row)}</tr>`).join("")}</tbody></table></div>`;
+  };
+  const block = (title, ...parts) => `<section><h2>${esc(title)}</h2>${parts.join("")}</section>`;
+  const note = (text) => `<p class="note">${esc(text)}</p>`;
+  const figures = (body) => `<details><summary>The same in figures</summary>${body}</details>`;
+  const place = (one) => (one.host === null ? one.project : `${one.project} (${one.host})`);
+  const whoCell = (one) =>
+    `<b>${esc(place(one))}</b> <span class="muted">${esc(one.session_id)}</span>${one.title === null ? "" : ` ${esc(one.title)}`}`;
+  const foot = (data) =>
+    `<p class="note">${esc(`Counted by Corlecti Meter from the logs of Claude Code on one Mac, once, at ${data.generated_at}. Costs are what the same tokens would cost at API prices, not a bill. Times are on the clock of that Mac's owner.`)}</p>`;
+
+  // ---- one window ----
+  const curve = (window, steps) => {
+    const high = Math.max(100, Math.ceil(window.used_points / 10) * 10);
+    const x = (min) => Math.round((min / window.length_min) * 100000) / 100;
+    const y = (points) => Math.round((1 - points / high) * 20000) / 100;
+    let used = 0;
+    const lines = { curve: "", gap: "", dot: "" };
+    for (const step of steps) {
+      const [before, after] = [used, used + step.points];
+      // without a reading for more than 20 minutes nobody knows how it went in between
+      lines[step.to_min - step.from_min > 20 ? "gap" : "curve"] += `M${x(step.from_min)} ${y(before)}L${x(step.to_min)} ${y(after)}`;
+      lines.dot += `M${x(step.to_min)} ${y(after)}h0`;
+      used = after;
+    }
+    const levels = [0, 50, 100, ...(high > 100 ? [high] : [])];
+    const most = Math.max(0, ...steps.map((step) => step.cost_usd ?? 0));
+    const bar = (step) =>
+      `<i style="left:${pct(step.from_min, window.length_min)};width:${pct(step.to_min - step.from_min, window.length_min)};height:${pct(step.cost_usd ?? 0, most)}"></i>`;
+    return `<div class="plot">${levels.map((level) => `<span class="y" style="top:${pct(high - level, high)}">${level}%</span>`).join("")}<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Percent of the 5-hour limit used, by time"><path class="grid" d="${levels.map((level) => `M0 ${y(level)}H1000`).join("")}"/><path class="gap" d="${lines.gap}"/><path class="curve" d="${lines.curve}"/><path class="dot" d="${lines.dot}"/></svg></div>
+<div class="costs" role="img" aria-label="Cost of the work, by time">${steps.map(bar).join("")}</div>
+<div class="x">${window.hours.map((hour) => `<span>${esc(clock(hour))}</span>`).join("")}</div>
+<ul class="key"><li><i class="main"></i>percent of the limit used</li><li><i class="subagents"></i>cost of the work between two readings, at most ${esc(usd(most))}</li></ul>${lines.gap === "" ? "" : note("Dashed: no reading in between.")}`;
+  };
+
+  /** What took the most, when that can be said: with a model without a price it cannot. */
+  const largest = ({ window, totals, families }) => {
+    const top = families[0];
+    const points = top?.points ?? 0;
+    const most = Math.max(points, window.unseen_points, window.not_read_points);
+    if (most <= 0 || totals.unpriced_tokens > 0) return "";
+    if (window.not_read_points === most) return `The largest part, ${most}%, came after the logs were last read.`;
+    if (window.unseen_points === most) return `The largest part, ${most}%, was used while Meter saw no work.`;
+    const runs = top.runs === 0 ? "" : ` and its ${many(top.runs, "run")}`;
+    return `The largest part, ${share(points)}, went to one session of ${place(top)}${runs}.`;
+  };
+
+  const drawWindow = (data) => {
+    const { window, totals, steps, families, rest } = data;
+    const used = window.full_at === null ? `${window.used_points}% used by ${clock(window.read_at)}` : `100% used by ${clock(window.full_at)}`;
+    const step = (one) => [
+      esc(`${clock(one.from)}–${clock(one.to)}`),
+      `+${one.points}%`,
+      one.read ? usd(one.cost_usd) : "not read yet",
+      one.top === null ? "" : `${esc(one.top.project)} <span class="muted">${esc(one.top.session_id)}</span>`,
+    ];
+    const family = (one) => [
+      whoCell(one),
+      share(one.points),
+      usd(one.cost_usd),
+      some(one.subagent_cost_usd, usd),
+      some(one.runs, String),
+      esc(one.began ?? ""),
+    ];
+    const left = (name, points) => (points > 0 ? [[name, `${points}%`, "", "", "", ""]] : []);
+    const rows = [
+      ...families.map(family),
+      ...(rest.count > 0 ? [[`and ${rest.count} more`, share(rest.points), usd(rest.cost_usd), "", "", ""]] : []),
+      ...left("Used while Meter saw no work", window.unseen_points),
+      ...left("Used since the logs were last read", window.not_read_points),
+    ];
+    const notes = [
+      "The percents of sessions are an estimate, shared out by cost. claude.ai and computers that Meter does not read use the same limit, so a part may be smaller.",
+      "Runs: what a session started from a program (claude -p), counted with it.",
+      ...(window.given_back_points > 0 ? [`${window.given_back_points} points were given back inside the window: ${window.used_points} were used in all.`] : []),
+      ...(totals.cost_without_points_usd > 0 ? [`${usd(totals.cost_without_points_usd)} of the work has no percent: it came after the newest reading that the logs explain, or at 100%.`] : []),
+      ...(totals.unpriced_tokens > 0 ? [`${totals.unpriced_tokens} tokens are of a model without a price: they are in no cost here, and the percents of the others may be too high.`] : []),
+    ];
+    return `<header><p class="muted">5-hour window of the plan limit, ${esc(span(window.starts_at, window.resets_at))}${window.running ? ", still running" : ""}</p>
+<h1>${esc(used)}</h1>
+<p class="lead">${esc([largest(data), `≈ ${usd(totals.cost_usd)} at API prices, ${many(totals.requests, "request")}, ${many(totals.sessions, "session")}.`].join(" ").trim())}</p></header>
+${block("When it burned", curve(window, steps), figures(table(["when*", "used*", "cost*", "most of it"], steps.map(step))))}
+${block("Who took it", table(["session", "limit*", "cost*", "its sub-agents*", "runs*", "began*"], rows), ...notes.map(note))}
+${foot(data)}`;
+  };
+
+  // ---- one session ----
+  const TIMES = [
+    ["main", "main thread at work"],
+    ["subagents", "only sub-agents at work"],
+    ["runs", "only runs at work"],
+    ["asked", "waiting for an answer of the person"],
+    ["asleep", "asleep on a background task or a wake-up"],
+    ["between", "between turns: the person, or nobody. The log does not say"],
+  ];
+  const PARTS = [["main", "main thread"], ["subagents", "sub-agents"], ["runs", "runs"]];
+
+  /** Why what only a transcript tells is not there; null: it is */
+  const missing = ({ transcripts, session, calls, time }) =>
+    calls !== null && time !== null
+      ? null
+      : session.host !== null
+        ? "not known: the transcript is on another computer"
+        : calls === null
+          ? "not known: the transcript is gone"
+          : `not known: the transcript of ${transcripts.missing} of ${transcripts.missing + transcripts.read} sessions is gone`;
+
+  const drawTime = (data) => {
+    if (data.time === null) return block("Its time", note(`How long it worked, waited and slept is ${missing(data)}.`));
+    const there = TIMES.map(([key, name]) => [key, name, data.time[`${key}_ms`]]).filter(([, , ms]) => ms >= 500);
+    return block(
+      `Its time: ${took(data.time.span_ms)} from the first to the last activity`,
+      `<div class="strip" role="img" aria-label="The parts of its time, by length">${there.map(([key, , ms]) => `<i class="${key}" style="flex:${ms} 1 0"></i>`).join("")}</div>`,
+      table(["", "for*", "of it*"], there.map(([key, name, ms]) => [`<span class="key"><span><i class="${key}"></i>${esc(name)}</span></span>`, took(ms), pct(Math.round((ms / data.time.span_ms) * 100), 100)])),
+    );
+  };
+
+  const drawSteps = (data) => {
+    const { steps, heaviest } = data;
+    if (steps.length === 0) return "";
+    const most = Math.max(0, ...steps.map((step) => step.cost_usd ?? 0));
+    const days = new Set(steps.map((step) => day(step.from))).size > 1;
+    const at = (time) => (days ? time.slice(5) : clock(time));
+    const there = PARTS.filter(([key]) => steps.some((step) => step[`${key}_usd`] !== 0));
+    const column = (step) =>
+      `<div${step.heaviest ? ' class="top"' : ""}>${there.map(([key]) => `<i class="${key}" style="height:${pct(step[`${key}_usd`] ?? 0, most)}"></i>`).join("")}</div>`;
+    const heavy =
+      heaviest === null
+        ? ""
+        : `<p>${esc(`Heaviest, with a frame: ${at(heaviest.from)} to ${clock(heaviest.to)}, ${usd(heaviest.cost_usd)} in ${many(heaviest.requests, "request")}${heaviest.agents_at_once === null ? "" : `, at most ${heaviest.agents_at_once} at work at once`}, most of it ${heaviest.model}.`)}</p>`;
+    return block(
+      `What it cost, in steps of ${many(data.step_minutes, "minute")}`,
+      `<div style="max-width:${Math.max(180, steps.length * 74)}px"><div class="bars" role="img" aria-label="Cost by step">${steps.map(column).join("")}</div>`,
+      `<p class="ends note"><span>${esc(at(steps[0].from))}</span><span>${esc(steps.length > 1 ? at(steps.at(-1).from) : "")}</span></p></div>`,
+      `<ul class="key">${there.map(([key, name]) => `<li><i class="${key}"></i>${name}</li>`).join("")}</ul>`,
+      heavy,
+      figures(table(["from*", "cost*", ...there.map(([, name]) => `${name}*`)], steps.map((step) => [esc(at(step.from)), usd(step.cost_usd), ...there.map(([key]) => some(step[`${key}_usd`], usd))]))),
+      note("A step without work is left out."),
+    );
+  };
+
+  const drawWho = (data) => {
+    const parts = PARTS.map(([key, name]) => [name, data.parts[key]]).filter(([, part]) => part.requests > 0);
+    const row = ([name, { cost_usd, points, cache }]) => [
+      name,
+      usd(cost_usd),
+      share(points),
+      some(cache.write_5m, tokens),
+      some(cache.write_1h, tokens),
+      some(cache.rewrites, (n) => `${n}x, ${tokens(cache.rewritten)}`),
+      some(cache.rewrites, () => usd(cache.rewritten_usd)),
+      some(cache.rewrites, () => usd(cache.rewarm_extra_usd)),
+    ];
+    const rest = (left, columns) => (left.count > 0 ? [[`and ${left.count} more`, usd(left.cost_usd), ...Array(columns - 2).fill("")]] : []);
+    const lasted = (ms) => (ms === null ? "n/a" : took(ms));
+    const agents = data.agents.map((one) => [
+      `<b>${esc(one.type ?? "sub-agent")}</b> <span class="muted">${esc(one.agent_id)}${one.run === null ? "" : ` of run ${esc(one.run)}`}</span>`,
+      usd(one.cost_usd),
+      lasted(one.active_ms),
+      one.calls === null ? "n/a" : one.calls,
+      one.failed === null ? "n/a" : some(one.failed, String),
+      esc(one.model),
+      esc(one.began ?? ""),
+    ]);
+    const runs = data.runs.map((one) => [whoCell(one), usd(one.cost_usd), lasted(one.active_ms), esc(one.began ?? "")]);
+    return `${block(
+      "Who took it",
+      table(["", "cost*", "limit*", "cache for 5 min*", "for 1 h*", "written again*", "that cost*", "more than reading*"], parts.map(row)),
+      note("Written again: a thread paused for longer than its cache lives (5 minutes, or an hour) and had to write it again. With a warm cache the same tokens would have been read: the last column is the difference."),
+      `<p>${esc(`By model: ${data.models.map((one) => `${one.model} ${usd(one.cost_usd)}`).join(", ")}.`)}</p>`,
+    )}${agents.length === 0 ? "" : block("Its sub-agents, the dearest first", table(["", "cost*", "worked*", "calls*", "failed*", "model*", "began*"], [...agents, ...rest(data.agents_rest, 7)]))}${runs.length === 0 ? "" : block("Its runs (claude -p), the dearest first", table(["", "cost*", "worked*", "began*"], [...runs, ...rest(data.runs_rest, 4)]))}`;
+  };
+
+  const drawLook = (data) => {
+    const { calls, errors, waits, sleeps } = data;
+    const parts = [];
+    if (calls !== null && calls.count > 0) {
+      const kinds = [
+        [calls.failed, "failed"],
+        [calls.repeated, `repeated${calls.repeated_after_failure > 0 ? ` (${calls.repeated_after_failure} after a failure)` : ""}`],
+        [calls.refused, "refused"],
+        [calls.stopped, "stopped"],
+        [calls.no_result, "without an end in the log"],
+        [calls.over_minute, "of a minute or more"],
+      ].filter(([n]) => n > 0);
+      parts.push(`<p>${esc(`${many(calls.count, "call")}${kinds.length === 0 ? "" : `: ${kinds.map(([n, name]) => `${n} ${name}`).join(", ")}`}.`)}</p>`);
+      if (calls.repeated > 0) parts.push(note("Repeated: the same agent made the same call with the same input before. A test that is run again after a fix is one of them."));
+    }
+    if (errors.count > 0) {
+      const by = errors.by.map((one) => `${one.count}x ${[one.error ?? "error", one.status].filter((part) => part !== null).join(" ")}`).join(", ");
+      const limits = errors.limit_hits > 0 ? ` ${errors.limit_hits} of them ${errors.limit_hits === 1 ? "was" : "were"} a limit of the plan.` : "";
+      const only = errors.only_errors.turns > 0 ? ` ${many(errors.only_errors.turns, "turn")} of nothing else took ${took(errors.only_errors.ms)}.` : "";
+      parts.push(`<p>${esc(`${many(errors.count, "API error")} that Claude Code gave up on: ${by}.${limits}${only}`)}</p>`);
+    }
+    if (errors.retry_ms >= 500) parts.push(`<p>${esc(`Requests sent again took ${took(errors.retry_ms)}, added up over all agents.`)}</p>`);
+    if (data.background_without_end > 0) parts.push(`<p>${esc(`${many(data.background_without_end, "background task")} without an end in the log: how long they ran is unknown.`)}</p>`);
+    if (waits !== null && waits.length > 0) {
+      const by = (call) => [call.run === null ? "" : `run ${call.run}`, call.agent_id === null ? "" : `agent ${call.agent_id}`].filter((part) => part !== "").join(" ") || "main thread";
+      const remark = (call) => (call.over_own_limit ? "longer than it may run: the Mac may have been asleep" : call.asked === "untold" ? "with the time until the person allowed it" : "");
+      parts.push(`<p>The longest calls</p>${table(["tool", "ran*", "began*", "ended*", "by", ""], waits.map((call) => [esc(call.tool), call.ms === null ? "n/a" : took(call.ms), esc(call.started_at), esc(call.outcome.replace("_", " ")), esc(by(call)), remark(call)]))}`);
+    }
+    const slept = (sleeps ?? []).filter((sleep) => sleep.ms >= 500);
+    if (slept.length > 0) {
+      parts.push(`<p>The longest sleeps</p>${table(["for*", "from*", "to*", "on"], slept.map((sleep) => [took(sleep.ms), esc(sleep.from), esc(sleep.to), sleep.on.map((kind) => (kind === "wakeup" ? "a wake-up" : `a ${kind}`)).join(", ")]))}`);
+    }
+    const why = missing(data);
+    if (calls === null) parts.push(note(`Calls, what failed or was repeated, waits and sleeps are ${why}.`));
+    else if (why !== null) parts.push(note(`Its sleeps are ${why}. The calls are the ones of the others.`));
+    return block("What to look at", ...(parts.length === 0 ? [note("The logs have no call and no error of it.")] : parts), note("These are counts and times. What they mean only the work itself can tell."));
+  };
+
+  const drawSession = (data) => {
+    const { session, use } = data;
+    const when = session.first_at === null ? "no request" : span(session.first_at, session.last_at);
+    const facts = [
+      ...(use.points === null ? [] : [`${share(use.points)} of a 5-hour limit${data.windows > 1 ? `, added up over ${data.windows} windows` : ""}`]),
+      many(use.requests, "request"),
+      ...(use.sub_agents > 0 ? [many(use.sub_agents, "sub-agent")] : []),
+      ...(use.sessions > 1 ? [many(use.sessions - 1, "run")] : []),
+    ];
+    const notes = [
+      ...(use.points === null ? [] : ["The percent of the limit is an estimate, shared out by cost."]),
+      ...(use.unpriced_tokens > 0 ? [`${use.unpriced_tokens} tokens are of a model without a price: they are in no cost here.`] : []),
+      ...(data.logs_read_at === null ? [] : [`The logs were last read at ${data.logs_read_at}: what came after is not in this.`]),
+    ];
+    return `<header><p class="muted">One session of ${esc(place(session))}, ${esc(session.session_id)}, ${esc(when)}</p>
+<h1>${esc(session.title ?? `≈ ${usd(use.cost_usd)} at API prices`)}</h1>
+<p class="lead">${esc(`${session.title === null ? "" : `≈ ${usd(use.cost_usd)} at API prices, `}${facts.join(", ")}.`)}</p></header>
+${drawTime(data)}${drawSteps(data)}${drawWho(data)}${drawLook(data)}
+${notes.map(note).join("")}${foot(data)}`;
+  };
+
+  // ---- which of them ----
+  const DRAW = { "corlecti-meter/window@1": ["Where a 5-hour window went", drawWindow], "corlecti-meter/session@1": ["What one session did", drawSession] };
+  const text = document.getElementById("meter-data").textContent.trim();
+  const data = text === "" ? null : JSON.parse(text);
+  const [title, draw] = (data !== null && Object.hasOwn(DRAW, data.schema) && DRAW[data.schema]) || [];
+  if (title !== undefined) document.title = title;
+  document.getElementById("page").innerHTML =
+    data === null
+      ? note("Nothing is filled in. This is the template: fill.mjs, beside it, makes a page from corlecti-meter window --json or session --json.")
+      : draw === undefined
+        ? note(`This page cannot draw ${data.schema}: it knows one window and one session.`)
+        : draw(data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "id": "update_dataset.enum_values_limit",
+  "layer": "handler",
+  "tool": "update_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "enum",
+          "values": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24",
+            "v25",
+            "v26",
+            "v27",
+            "v28",
+            "v29",
+            "v30",
+            "v31",
+            "v32",
+            "v33",
+            "v34",
+            "v35",
+            "v36",
+            "v37",
+            "v38",
+            "v39",
+            "v40",
+            "v41",
+            "v42",
+            "v43",
+            "v44",
+            "v45",
+            "v46",
+            "v47",
+            "v48",
+            "v49"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "addEnumValues": {
+        "id": "status",
+        "values": [
+          "v50"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "An enum column may hold at most 50 values, and this one holds 50, so these cannot all be added. Nothing was changed. Send fewer values, or keep the rest in a new column."
+  },
+  "note": "a column already holding 50 values refuses a 51st, stating the maximum and how many it holds"
+}

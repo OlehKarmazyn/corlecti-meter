@@ -1,0 +1,86 @@
+{
+  "id": "upsert_rows.merge",
+  "layer": "handler",
+  "tool": "upsert_rows",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "sku",
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "id": "qty",
+          "name": "Qty",
+          "type": "integer"
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "key": "a",
+          "values": {
+            "sku": "x",
+            "qty": 1,
+            "note": "keep"
+          }
+        },
+        {
+          "key": "b",
+          "values": {
+            "sku": "y",
+            "qty": 5
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "mode": "merge",
+      "rows": [
+        {
+          "key": "a",
+          "values": {
+            "qty": 2
+          }
+        },
+        {
+          "key": "b",
+          "values": {
+            "qty": null
+          }
+        },
+        {
+          "key": "c",
+          "values": {
+            "sku": "z"
+          }
+        }
+      ]
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "inserted": 1,
+      "updated": 2,
+      "unchanged": 0,
+      "rejected": [],
+      "schemaVersion": "715dc4f5f492",
+      "attached": true
+    }
+  },
+  "note": "mode merge changes only the named cells, a null clears one cell, and a new key is inserted; no skipped in the reply"
+}

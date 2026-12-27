@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "corlecti-meter/window@1",
+  "description": "Where a 5-hour window of the plan limit went. Printed by `meter window --json`; it stays on this Mac. Evolution is additive: ignore unknown fields.",
+  "type": "object",
+  "required": ["schema", "generated_at", "timezone", "window", "totals", "steps", "families"],
+  "properties": {
+    "schema": {
+      "const": "corlecti-meter/window@1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "starts_at",
+        "resets_at",
+        "running",
+        "used_points",
+        "given_back_points",
+        "unseen_points",
+        "logs_read_at",
+        "not_read_points",
+        "not_read_from",
+        "read_at",
+        "full_at"
+      ],
+      "properties": {
+        "starts_at": {
+          "type": "string"
+        },
+        "resets_at": {
+          "type": "string"
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "used_points": {
+          "type": "number"
+        },
+        "given_back_points": {
+          "type": "number"
+        },
+        "unseen_points": {
+          "type": "number"
+        },
+        "logs_read_at": {
+          "description": "When the logs of this Mac were last read to the end. Null: never, or the config does not read them.",
+          "type": ["string", "null"]
+        },
+        "not_read_points": {
+          "description": "Points used after that: in no session, and not in unseen_points.",
+          "type": "number"
+        },
+        "not_read_from": {
+          "description": "The newest reading that the logs explain; the cost of a step from here on is null. Null: they explain every reading.",
+          "type": ["string", "null"]
+        },
+        "read_at": {
+          "type": "string"
+        },
+        "full_at": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["cost_usd", "cost_without_points_usd", "requests", "sessions", "unpriced_tokens"],
+      "properties": {
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "cost_without_points_usd": {
+          "type": "number"
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "sessions": {
+          "type": "integer"
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "points", "cost_usd", "top_session_id"],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "cost_usd": {
+            "type": ["number", "null"]
+          },
+          "top_session_id": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    }
+  },
+  "$defs": {
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "project",
+        "host",
+        "started_at",
+        "started_by",
+        "points",
+        "share_pct",
+        "cost_usd",
+        "subagent_cost_usd",
+        "requests",
+        "cache_write_5m",
+        "cache_write_1h",
+        "unpriced_tokens",
+        "first_at",
+        "last_at"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "host": {
+          "type": ["string", "null"]
+        },
+        "started_at": {
+          "type": ["string", "null"]
+        },
+        "started_by": {
+          "type": ["object", "null"],
+          "required": ["session_id", "via"],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "via": {
+              "type": "string"
+            }
+          }
+        },
+        "points": {
+          "description": "Points of the limit, an estimate. Null: nothing of it has a price, or all of that came after the newest reading or at 100%.",
+          "type": ["number", "null"]
+        },
+        "share_pct": {
+          "description": "Its part of the cost that the points are shared by. Null as points is.",
+          "type": ["number", "null"]
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "subagent_cost_usd": {
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "cache_write_5m": {
+          "type": "integer"
+        },
+        "cache_write_1h": {
+          "type": "integer"
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "first_at": {
+          "type": ["string", "null"]
+        },
+        "last_at": {
+          "type": ["string", "null"]
+        },
+        "title": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "family": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "project",
+        "host",
+        "started_at",
+        "started_by",
+        "points",
+        "share_pct",
+        "cost_usd",
+        "subagent_cost_usd",
+        "requests",
+        "cache_write_5m",
+        "cache_write_1h",
+        "unpriced_tokens",
+        "first_at",
+        "last_at",
+        "sessions"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "host": {
+          "type": ["string", "null"]
+        },
+        "started_at": {
+          "type": ["string", "null"]
+        },
+        "started_by": {
+          "type": ["object", "null"],
+          "required": ["session_id", "via"],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "via": {
+              "type": "string"
+            }
+          }
+        },
+        "points": {
+          "description": "Points of the limit, an estimate. Null: nothing of it has a price, or all of that came after the newest reading or at 100%.",
+          "type": ["number", "null"]
+        },
+        "share_pct": {
+          "description": "Its part of the cost that the points are shared by. Null as points is.",
+          "type": ["number", "null"]
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "subagent_cost_usd": {
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "cache_write_5m": {
+          "type": "integer"
+        },
+        "cache_write_1h": {
+          "type": "integer"
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "first_at": {
+          "type": ["string", "null"]
+        },
+        "last_at": {
+          "type": ["string", "null"]
+        },
+        "title": {
+          "type": ["string", "null"]
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session"
+          }
+        }
+      }
+    }
+  }
+}

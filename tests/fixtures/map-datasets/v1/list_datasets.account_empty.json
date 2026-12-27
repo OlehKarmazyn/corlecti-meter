@@ -1,0 +1,22 @@
+{
+  "id": "list_datasets.account_empty",
+  "layer": "handler",
+  "tool": "list_datasets",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "foreignTable": true
+  },
+  "request": {
+    "arguments": {}
+  },
+  "expect": {
+    "json": {
+      "datasets": [],
+      "untrusted": true,
+      "source": "dataset",
+      "tool": "list_datasets",
+      "contract": "map-datasets@1"
+    }
+  },
+  "note": "no boardId and no table on any map the caller owns lists none, even while another account holds one (mh-07)"
+}

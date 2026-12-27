@@ -1,0 +1,2052 @@
+{
+  "id": "upsert_rows.too_many_rows",
+  "layer": "handler",
+  "tool": "upsert_rows",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "rows": [
+        {
+          "key": "k0",
+          "values": {}
+        },
+        {
+          "key": "k1",
+          "values": {}
+        },
+        {
+          "key": "k2",
+          "values": {}
+        },
+        {
+          "key": "k3",
+          "values": {}
+        },
+        {
+          "key": "k4",
+          "values": {}
+        },
+        {
+          "key": "k5",
+          "values": {}
+        },
+        {
+          "key": "k6",
+          "values": {}
+        },
+        {
+          "key": "k7",
+          "values": {}
+        },
+        {
+          "key": "k8",
+          "values": {}
+        },
+        {
+          "key": "k9",
+          "values": {}
+        },
+        {
+          "key": "k10",
+          "values": {}
+        },
+        {
+          "key": "k11",
+          "values": {}
+        },
+        {
+          "key": "k12",
+          "values": {}
+        },
+        {
+          "key": "k13",
+          "values": {}
+        },
+        {
+          "key": "k14",
+          "values": {}
+        },
+        {
+          "key": "k15",
+          "values": {}
+        },
+        {
+          "key": "k16",
+          "values": {}
+        },
+        {
+          "key": "k17",
+          "values": {}
+        },
+        {
+          "key": "k18",
+          "values": {}
+        },
+        {
+          "key": "k19",
+          "values": {}
+        },
+        {
+          "key": "k20",
+          "values": {}
+        },
+        {
+          "key": "k21",
+          "values": {}
+        },
+        {
+          "key": "k22",
+          "values": {}
+        },
+        {
+          "key": "k23",
+          "values": {}
+        },
+        {
+          "key": "k24",
+          "values": {}
+        },
+        {
+          "key": "k25",
+          "values": {}
+        },
+        {
+          "key": "k26",
+          "values": {}
+        },
+        {
+          "key": "k27",
+          "values": {}
+        },
+        {
+          "key": "k28",
+          "values": {}
+        },
+        {
+          "key": "k29",
+          "values": {}
+        },
+        {
+          "key": "k30",
+          "values": {}
+        },
+        {
+          "key": "k31",
+          "values": {}
+        },
+        {
+          "key": "k32",
+          "values": {}
+        },
+        {
+          "key": "k33",
+          "values": {}
+        },
+        {
+          "key": "k34",
+          "values": {}
+        },
+        {
+          "key": "k35",
+          "values": {}
+        },
+        {
+          "key": "k36",
+          "values": {}
+        },
+        {
+          "key": "k37",
+          "values": {}
+        },
+        {
+          "key": "k38",
+          "values": {}
+        },
+        {
+          "key": "k39",
+          "values": {}
+        },
+        {
+          "key": "k40",
+          "values": {}
+        },
+        {
+          "key": "k41",
+          "values": {}
+        },
+        {
+          "key": "k42",
+          "values": {}
+        },
+        {
+          "key": "k43",
+          "values": {}
+        },
+        {
+          "key": "k44",
+          "values": {}
+        },
+        {
+          "key": "k45",
+          "values": {}
+        },
+        {
+          "key": "k46",
+          "values": {}
+        },
+        {
+          "key": "k47",
+          "values": {}
+        },
+        {
+          "key": "k48",
+          "values": {}
+        },
+        {
+          "key": "k49",
+          "values": {}
+        },
+        {
+          "key": "k50",
+          "values": {}
+        },
+        {
+          "key": "k51",
+          "values": {}
+        },
+        {
+          "key": "k52",
+          "values": {}
+        },
+        {
+          "key": "k53",
+          "values": {}
+        },
+        {
+          "key": "k54",
+          "values": {}
+        },
+        {
+          "key": "k55",
+          "values": {}
+        },
+        {
+          "key": "k56",
+          "values": {}
+        },
+        {
+          "key": "k57",
+          "values": {}
+        },
+        {
+          "key": "k58",
+          "values": {}
+        },
+        {
+          "key": "k59",
+          "values": {}
+        },
+        {
+          "key": "k60",
+          "values": {}
+        },
+        {
+          "key": "k61",
+          "values": {}
+        },
+        {
+          "key": "k62",
+          "values": {}
+        },
+        {
+          "key": "k63",
+          "values": {}
+        },
+        {
+          "key": "k64",
+          "values": {}
+        },
+        {
+          "key": "k65",
+          "values": {}
+        },
+        {
+          "key": "k66",
+          "values": {}
+        },
+        {
+          "key": "k67",
+          "values": {}
+        },
+        {
+          "key": "k68",
+          "values": {}
+        },
+        {
+          "key": "k69",
+          "values": {}
+        },
+        {
+          "key": "k70",
+          "values": {}
+        },
+        {
+          "key": "k71",
+          "values": {}
+        },
+        {
+          "key": "k72",
+          "values": {}
+        },
+        {
+          "key": "k73",
+          "values": {}
+        },
+        {
+          "key": "k74",
+          "values": {}
+        },
+        {
+          "key": "k75",
+          "values": {}
+        },
+        {
+          "key": "k76",
+          "values": {}
+        },
+        {
+          "key": "k77",
+          "values": {}
+        },
+        {
+          "key": "k78",
+          "values": {}
+        },
+        {
+          "key": "k79",
+          "values": {}
+        },
+        {
+          "key": "k80",
+          "values": {}
+        },
+        {
+          "key": "k81",
+          "values": {}
+        },
+        {
+          "key": "k82",
+          "values": {}
+        },
+        {
+          "key": "k83",
+          "values": {}
+        },
+        {
+          "key": "k84",
+          "values": {}
+        },
+        {
+          "key": "k85",
+          "values": {}
+        },
+        {
+          "key": "k86",
+          "values": {}
+        },
+        {
+          "key": "k87",
+          "values": {}
+        },
+        {
+          "key": "k88",
+          "values": {}
+        },
+        {
+          "key": "k89",
+          "values": {}
+        },
+        {
+          "key": "k90",
+          "values": {}
+        },
+        {
+          "key": "k91",
+          "values": {}
+        },
+        {
+          "key": "k92",
+          "values": {}
+        },
+        {
+          "key": "k93",
+          "values": {}
+        },
+        {
+          "key": "k94",
+          "values": {}
+        },
+        {
+          "key": "k95",
+          "values": {}
+        },
+        {
+          "key": "k96",
+          "values": {}
+        },
+        {
+          "key": "k97",
+          "values": {}
+        },
+        {
+          "key": "k98",
+          "values": {}
+        },
+        {
+          "key": "k99",
+          "values": {}
+        },
+        {
+          "key": "k100",
+          "values": {}
+        },
+        {
+          "key": "k101",
+          "values": {}
+        },
+        {
+          "key": "k102",
+          "values": {}
+        },
+        {
+          "key": "k103",
+          "values": {}
+        },
+        {
+          "key": "k104",
+          "values": {}
+        },
+        {
+          "key": "k105",
+          "values": {}
+        },
+        {
+          "key": "k106",
+          "values": {}
+        },
+        {
+          "key": "k107",
+          "values": {}
+        },
+        {
+          "key": "k108",
+          "values": {}
+        },
+        {
+          "key": "k109",
+          "values": {}
+        },
+        {
+          "key": "k110",
+          "values": {}
+        },
+        {
+          "key": "k111",
+          "values": {}
+        },
+        {
+          "key": "k112",
+          "values": {}
+        },
+        {
+          "key": "k113",
+          "values": {}
+        },
+        {
+          "key": "k114",
+          "values": {}
+        },
+        {
+          "key": "k115",
+          "values": {}
+        },
+        {
+          "key": "k116",
+          "values": {}
+        },
+        {
+          "key": "k117",
+          "values": {}
+        },
+        {
+          "key": "k118",
+          "values": {}
+        },
+        {
+          "key": "k119",
+          "values": {}
+        },
+        {
+          "key": "k120",
+          "values": {}
+        },
+        {
+          "key": "k121",
+          "values": {}
+        },
+        {
+          "key": "k122",
+          "values": {}
+        },
+        {
+          "key": "k123",
+          "values": {}
+        },
+        {
+          "key": "k124",
+          "values": {}
+        },
+        {
+          "key": "k125",
+          "values": {}
+        },
+        {
+          "key": "k126",
+          "values": {}
+        },
+        {
+          "key": "k127",
+          "values": {}
+        },
+        {
+          "key": "k128",
+          "values": {}
+        },
+        {
+          "key": "k129",
+          "values": {}
+        },
+        {
+          "key": "k130",
+          "values": {}
+        },
+        {
+          "key": "k131",
+          "values": {}
+        },
+        {
+          "key": "k132",
+          "values": {}
+        },
+        {
+          "key": "k133",
+          "values": {}
+        },
+        {
+          "key": "k134",
+          "values": {}
+        },
+        {
+          "key": "k135",
+          "values": {}
+        },
+        {
+          "key": "k136",
+          "values": {}
+        },
+        {
+          "key": "k137",
+          "values": {}
+        },
+        {
+          "key": "k138",
+          "values": {}
+        },
+        {
+          "key": "k139",
+          "values": {}
+        },
+        {
+          "key": "k140",
+          "values": {}
+        },
+        {
+          "key": "k141",
+          "values": {}
+        },
+        {
+          "key": "k142",
+          "values": {}
+        },
+        {
+          "key": "k143",
+          "values": {}
+        },
+        {
+          "key": "k144",
+          "values": {}
+        },
+        {
+          "key": "k145",
+          "values": {}
+        },
+        {
+          "key": "k146",
+          "values": {}
+        },
+        {
+          "key": "k147",
+          "values": {}
+        },
+        {
+          "key": "k148",
+          "values": {}
+        },
+        {
+          "key": "k149",
+          "values": {}
+        },
+        {
+          "key": "k150",
+          "values": {}
+        },
+        {
+          "key": "k151",
+          "values": {}
+        },
+        {
+          "key": "k152",
+          "values": {}
+        },
+        {
+          "key": "k153",
+          "values": {}
+        },
+        {
+          "key": "k154",
+          "values": {}
+        },
+        {
+          "key": "k155",
+          "values": {}
+        },
+        {
+          "key": "k156",
+          "values": {}
+        },
+        {
+          "key": "k157",
+          "values": {}
+        },
+        {
+          "key": "k158",
+          "values": {}
+        },
+        {
+          "key": "k159",
+          "values": {}
+        },
+        {
+          "key": "k160",
+          "values": {}
+        },
+        {
+          "key": "k161",
+          "values": {}
+        },
+        {
+          "key": "k162",
+          "values": {}
+        },
+        {
+          "key": "k163",
+          "values": {}
+        },
+        {
+          "key": "k164",
+          "values": {}
+        },
+        {
+          "key": "k165",
+          "values": {}
+        },
+        {
+          "key": "k166",
+          "values": {}
+        },
+        {
+          "key": "k167",
+          "values": {}
+        },
+        {
+          "key": "k168",
+          "values": {}
+        },
+        {
+          "key": "k169",
+          "values": {}
+        },
+        {
+          "key": "k170",
+          "values": {}
+        },
+        {
+          "key": "k171",
+          "values": {}
+        },
+        {
+          "key": "k172",
+          "values": {}
+        },
+        {
+          "key": "k173",
+          "values": {}
+        },
+        {
+          "key": "k174",
+          "values": {}
+        },
+        {
+          "key": "k175",
+          "values": {}
+        },
+        {
+          "key": "k176",
+          "values": {}
+        },
+        {
+          "key": "k177",
+          "values": {}
+        },
+        {
+          "key": "k178",
+          "values": {}
+        },
+        {
+          "key": "k179",
+          "values": {}
+        },
+        {
+          "key": "k180",
+          "values": {}
+        },
+        {
+          "key": "k181",
+          "values": {}
+        },
+        {
+          "key": "k182",
+          "values": {}
+        },
+        {
+          "key": "k183",
+          "values": {}
+        },
+        {
+          "key": "k184",
+          "values": {}
+        },
+        {
+          "key": "k185",
+          "values": {}
+        },
+        {
+          "key": "k186",
+          "values": {}
+        },
+        {
+          "key": "k187",
+          "values": {}
+        },
+        {
+          "key": "k188",
+          "values": {}
+        },
+        {
+          "key": "k189",
+          "values": {}
+        },
+        {
+          "key": "k190",
+          "values": {}
+        },
+        {
+          "key": "k191",
+          "values": {}
+        },
+        {
+          "key": "k192",
+          "values": {}
+        },
+        {
+          "key": "k193",
+          "values": {}
+        },
+        {
+          "key": "k194",
+          "values": {}
+        },
+        {
+          "key": "k195",
+          "values": {}
+        },
+        {
+          "key": "k196",
+          "values": {}
+        },
+        {
+          "key": "k197",
+          "values": {}
+        },
+        {
+          "key": "k198",
+          "values": {}
+        },
+        {
+          "key": "k199",
+          "values": {}
+        },
+        {
+          "key": "k200",
+          "values": {}
+        },
+        {
+          "key": "k201",
+          "values": {}
+        },
+        {
+          "key": "k202",
+          "values": {}
+        },
+        {
+          "key": "k203",
+          "values": {}
+        },
+        {
+          "key": "k204",
+          "values": {}
+        },
+        {
+          "key": "k205",
+          "values": {}
+        },
+        {
+          "key": "k206",
+          "values": {}
+        },
+        {
+          "key": "k207",
+          "values": {}
+        },
+        {
+          "key": "k208",
+          "values": {}
+        },
+        {
+          "key": "k209",
+          "values": {}
+        },
+        {
+          "key": "k210",
+          "values": {}
+        },
+        {
+          "key": "k211",
+          "values": {}
+        },
+        {
+          "key": "k212",
+          "values": {}
+        },
+        {
+          "key": "k213",
+          "values": {}
+        },
+        {
+          "key": "k214",
+          "values": {}
+        },
+        {
+          "key": "k215",
+          "values": {}
+        },
+        {
+          "key": "k216",
+          "values": {}
+        },
+        {
+          "key": "k217",
+          "values": {}
+        },
+        {
+          "key": "k218",
+          "values": {}
+        },
+        {
+          "key": "k219",
+          "values": {}
+        },
+        {
+          "key": "k220",
+          "values": {}
+        },
+        {
+          "key": "k221",
+          "values": {}
+        },
+        {
+          "key": "k222",
+          "values": {}
+        },
+        {
+          "key": "k223",
+          "values": {}
+        },
+        {
+          "key": "k224",
+          "values": {}
+        },
+        {
+          "key": "k225",
+          "values": {}
+        },
+        {
+          "key": "k226",
+          "values": {}
+        },
+        {
+          "key": "k227",
+          "values": {}
+        },
+        {
+          "key": "k228",
+          "values": {}
+        },
+        {
+          "key": "k229",
+          "values": {}
+        },
+        {
+          "key": "k230",
+          "values": {}
+        },
+        {
+          "key": "k231",
+          "values": {}
+        },
+        {
+          "key": "k232",
+          "values": {}
+        },
+        {
+          "key": "k233",
+          "values": {}
+        },
+        {
+          "key": "k234",
+          "values": {}
+        },
+        {
+          "key": "k235",
+          "values": {}
+        },
+        {
+          "key": "k236",
+          "values": {}
+        },
+        {
+          "key": "k237",
+          "values": {}
+        },
+        {
+          "key": "k238",
+          "values": {}
+        },
+        {
+          "key": "k239",
+          "values": {}
+        },
+        {
+          "key": "k240",
+          "values": {}
+        },
+        {
+          "key": "k241",
+          "values": {}
+        },
+        {
+          "key": "k242",
+          "values": {}
+        },
+        {
+          "key": "k243",
+          "values": {}
+        },
+        {
+          "key": "k244",
+          "values": {}
+        },
+        {
+          "key": "k245",
+          "values": {}
+        },
+        {
+          "key": "k246",
+          "values": {}
+        },
+        {
+          "key": "k247",
+          "values": {}
+        },
+        {
+          "key": "k248",
+          "values": {}
+        },
+        {
+          "key": "k249",
+          "values": {}
+        },
+        {
+          "key": "k250",
+          "values": {}
+        },
+        {
+          "key": "k251",
+          "values": {}
+        },
+        {
+          "key": "k252",
+          "values": {}
+        },
+        {
+          "key": "k253",
+          "values": {}
+        },
+        {
+          "key": "k254",
+          "values": {}
+        },
+        {
+          "key": "k255",
+          "values": {}
+        },
+        {
+          "key": "k256",
+          "values": {}
+        },
+        {
+          "key": "k257",
+          "values": {}
+        },
+        {
+          "key": "k258",
+          "values": {}
+        },
+        {
+          "key": "k259",
+          "values": {}
+        },
+        {
+          "key": "k260",
+          "values": {}
+        },
+        {
+          "key": "k261",
+          "values": {}
+        },
+        {
+          "key": "k262",
+          "values": {}
+        },
+        {
+          "key": "k263",
+          "values": {}
+        },
+        {
+          "key": "k264",
+          "values": {}
+        },
+        {
+          "key": "k265",
+          "values": {}
+        },
+        {
+          "key": "k266",
+          "values": {}
+        },
+        {
+          "key": "k267",
+          "values": {}
+        },
+        {
+          "key": "k268",
+          "values": {}
+        },
+        {
+          "key": "k269",
+          "values": {}
+        },
+        {
+          "key": "k270",
+          "values": {}
+        },
+        {
+          "key": "k271",
+          "values": {}
+        },
+        {
+          "key": "k272",
+          "values": {}
+        },
+        {
+          "key": "k273",
+          "values": {}
+        },
+        {
+          "key": "k274",
+          "values": {}
+        },
+        {
+          "key": "k275",
+          "values": {}
+        },
+        {
+          "key": "k276",
+          "values": {}
+        },
+        {
+          "key": "k277",
+          "values": {}
+        },
+        {
+          "key": "k278",
+          "values": {}
+        },
+        {
+          "key": "k279",
+          "values": {}
+        },
+        {
+          "key": "k280",
+          "values": {}
+        },
+        {
+          "key": "k281",
+          "values": {}
+        },
+        {
+          "key": "k282",
+          "values": {}
+        },
+        {
+          "key": "k283",
+          "values": {}
+        },
+        {
+          "key": "k284",
+          "values": {}
+        },
+        {
+          "key": "k285",
+          "values": {}
+        },
+        {
+          "key": "k286",
+          "values": {}
+        },
+        {
+          "key": "k287",
+          "values": {}
+        },
+        {
+          "key": "k288",
+          "values": {}
+        },
+        {
+          "key": "k289",
+          "values": {}
+        },
+        {
+          "key": "k290",
+          "values": {}
+        },
+        {
+          "key": "k291",
+          "values": {}
+        },
+        {
+          "key": "k292",
+          "values": {}
+        },
+        {
+          "key": "k293",
+          "values": {}
+        },
+        {
+          "key": "k294",
+          "values": {}
+        },
+        {
+          "key": "k295",
+          "values": {}
+        },
+        {
+          "key": "k296",
+          "values": {}
+        },
+        {
+          "key": "k297",
+          "values": {}
+        },
+        {
+          "key": "k298",
+          "values": {}
+        },
+        {
+          "key": "k299",
+          "values": {}
+        },
+        {
+          "key": "k300",
+          "values": {}
+        },
+        {
+          "key": "k301",
+          "values": {}
+        },
+        {
+          "key": "k302",
+          "values": {}
+        },
+        {
+          "key": "k303",
+          "values": {}
+        },
+        {
+          "key": "k304",
+          "values": {}
+        },
+        {
+          "key": "k305",
+          "values": {}
+        },
+        {
+          "key": "k306",
+          "values": {}
+        },
+        {
+          "key": "k307",
+          "values": {}
+        },
+        {
+          "key": "k308",
+          "values": {}
+        },
+        {
+          "key": "k309",
+          "values": {}
+        },
+        {
+          "key": "k310",
+          "values": {}
+        },
+        {
+          "key": "k311",
+          "values": {}
+        },
+        {
+          "key": "k312",
+          "values": {}
+        },
+        {
+          "key": "k313",
+          "values": {}
+        },
+        {
+          "key": "k314",
+          "values": {}
+        },
+        {
+          "key": "k315",
+          "values": {}
+        },
+        {
+          "key": "k316",
+          "values": {}
+        },
+        {
+          "key": "k317",
+          "values": {}
+        },
+        {
+          "key": "k318",
+          "values": {}
+        },
+        {
+          "key": "k319",
+          "values": {}
+        },
+        {
+          "key": "k320",
+          "values": {}
+        },
+        {
+          "key": "k321",
+          "values": {}
+        },
+        {
+          "key": "k322",
+          "values": {}
+        },
+        {
+          "key": "k323",
+          "values": {}
+        },
+        {
+          "key": "k324",
+          "values": {}
+        },
+        {
+          "key": "k325",
+          "values": {}
+        },
+        {
+          "key": "k326",
+          "values": {}
+        },
+        {
+          "key": "k327",
+          "values": {}
+        },
+        {
+          "key": "k328",
+          "values": {}
+        },
+        {
+          "key": "k329",
+          "values": {}
+        },
+        {
+          "key": "k330",
+          "values": {}
+        },
+        {
+          "key": "k331",
+          "values": {}
+        },
+        {
+          "key": "k332",
+          "values": {}
+        },
+        {
+          "key": "k333",
+          "values": {}
+        },
+        {
+          "key": "k334",
+          "values": {}
+        },
+        {
+          "key": "k335",
+          "values": {}
+        },
+        {
+          "key": "k336",
+          "values": {}
+        },
+        {
+          "key": "k337",
+          "values": {}
+        },
+        {
+          "key": "k338",
+          "values": {}
+        },
+        {
+          "key": "k339",
+          "values": {}
+        },
+        {
+          "key": "k340",
+          "values": {}
+        },
+        {
+          "key": "k341",
+          "values": {}
+        },
+        {
+          "key": "k342",
+          "values": {}
+        },
+        {
+          "key": "k343",
+          "values": {}
+        },
+        {
+          "key": "k344",
+          "values": {}
+        },
+        {
+          "key": "k345",
+          "values": {}
+        },
+        {
+          "key": "k346",
+          "values": {}
+        },
+        {
+          "key": "k347",
+          "values": {}
+        },
+        {
+          "key": "k348",
+          "values": {}
+        },
+        {
+          "key": "k349",
+          "values": {}
+        },
+        {
+          "key": "k350",
+          "values": {}
+        },
+        {
+          "key": "k351",
+          "values": {}
+        },
+        {
+          "key": "k352",
+          "values": {}
+        },
+        {
+          "key": "k353",
+          "values": {}
+        },
+        {
+          "key": "k354",
+          "values": {}
+        },
+        {
+          "key": "k355",
+          "values": {}
+        },
+        {
+          "key": "k356",
+          "values": {}
+        },
+        {
+          "key": "k357",
+          "values": {}
+        },
+        {
+          "key": "k358",
+          "values": {}
+        },
+        {
+          "key": "k359",
+          "values": {}
+        },
+        {
+          "key": "k360",
+          "values": {}
+        },
+        {
+          "key": "k361",
+          "values": {}
+        },
+        {
+          "key": "k362",
+          "values": {}
+        },
+        {
+          "key": "k363",
+          "values": {}
+        },
+        {
+          "key": "k364",
+          "values": {}
+        },
+        {
+          "key": "k365",
+          "values": {}
+        },
+        {
+          "key": "k366",
+          "values": {}
+        },
+        {
+          "key": "k367",
+          "values": {}
+        },
+        {
+          "key": "k368",
+          "values": {}
+        },
+        {
+          "key": "k369",
+          "values": {}
+        },
+        {
+          "key": "k370",
+          "values": {}
+        },
+        {
+          "key": "k371",
+          "values": {}
+        },
+        {
+          "key": "k372",
+          "values": {}
+        },
+        {
+          "key": "k373",
+          "values": {}
+        },
+        {
+          "key": "k374",
+          "values": {}
+        },
+        {
+          "key": "k375",
+          "values": {}
+        },
+        {
+          "key": "k376",
+          "values": {}
+        },
+        {
+          "key": "k377",
+          "values": {}
+        },
+        {
+          "key": "k378",
+          "values": {}
+        },
+        {
+          "key": "k379",
+          "values": {}
+        },
+        {
+          "key": "k380",
+          "values": {}
+        },
+        {
+          "key": "k381",
+          "values": {}
+        },
+        {
+          "key": "k382",
+          "values": {}
+        },
+        {
+          "key": "k383",
+          "values": {}
+        },
+        {
+          "key": "k384",
+          "values": {}
+        },
+        {
+          "key": "k385",
+          "values": {}
+        },
+        {
+          "key": "k386",
+          "values": {}
+        },
+        {
+          "key": "k387",
+          "values": {}
+        },
+        {
+          "key": "k388",
+          "values": {}
+        },
+        {
+          "key": "k389",
+          "values": {}
+        },
+        {
+          "key": "k390",
+          "values": {}
+        },
+        {
+          "key": "k391",
+          "values": {}
+        },
+        {
+          "key": "k392",
+          "values": {}
+        },
+        {
+          "key": "k393",
+          "values": {}
+        },
+        {
+          "key": "k394",
+          "values": {}
+        },
+        {
+          "key": "k395",
+          "values": {}
+        },
+        {
+          "key": "k396",
+          "values": {}
+        },
+        {
+          "key": "k397",
+          "values": {}
+        },
+        {
+          "key": "k398",
+          "values": {}
+        },
+        {
+          "key": "k399",
+          "values": {}
+        },
+        {
+          "key": "k400",
+          "values": {}
+        },
+        {
+          "key": "k401",
+          "values": {}
+        },
+        {
+          "key": "k402",
+          "values": {}
+        },
+        {
+          "key": "k403",
+          "values": {}
+        },
+        {
+          "key": "k404",
+          "values": {}
+        },
+        {
+          "key": "k405",
+          "values": {}
+        },
+        {
+          "key": "k406",
+          "values": {}
+        },
+        {
+          "key": "k407",
+          "values": {}
+        },
+        {
+          "key": "k408",
+          "values": {}
+        },
+        {
+          "key": "k409",
+          "values": {}
+        },
+        {
+          "key": "k410",
+          "values": {}
+        },
+        {
+          "key": "k411",
+          "values": {}
+        },
+        {
+          "key": "k412",
+          "values": {}
+        },
+        {
+          "key": "k413",
+          "values": {}
+        },
+        {
+          "key": "k414",
+          "values": {}
+        },
+        {
+          "key": "k415",
+          "values": {}
+        },
+        {
+          "key": "k416",
+          "values": {}
+        },
+        {
+          "key": "k417",
+          "values": {}
+        },
+        {
+          "key": "k418",
+          "values": {}
+        },
+        {
+          "key": "k419",
+          "values": {}
+        },
+        {
+          "key": "k420",
+          "values": {}
+        },
+        {
+          "key": "k421",
+          "values": {}
+        },
+        {
+          "key": "k422",
+          "values": {}
+        },
+        {
+          "key": "k423",
+          "values": {}
+        },
+        {
+          "key": "k424",
+          "values": {}
+        },
+        {
+          "key": "k425",
+          "values": {}
+        },
+        {
+          "key": "k426",
+          "values": {}
+        },
+        {
+          "key": "k427",
+          "values": {}
+        },
+        {
+          "key": "k428",
+          "values": {}
+        },
+        {
+          "key": "k429",
+          "values": {}
+        },
+        {
+          "key": "k430",
+          "values": {}
+        },
+        {
+          "key": "k431",
+          "values": {}
+        },
+        {
+          "key": "k432",
+          "values": {}
+        },
+        {
+          "key": "k433",
+          "values": {}
+        },
+        {
+          "key": "k434",
+          "values": {}
+        },
+        {
+          "key": "k435",
+          "values": {}
+        },
+        {
+          "key": "k436",
+          "values": {}
+        },
+        {
+          "key": "k437",
+          "values": {}
+        },
+        {
+          "key": "k438",
+          "values": {}
+        },
+        {
+          "key": "k439",
+          "values": {}
+        },
+        {
+          "key": "k440",
+          "values": {}
+        },
+        {
+          "key": "k441",
+          "values": {}
+        },
+        {
+          "key": "k442",
+          "values": {}
+        },
+        {
+          "key": "k443",
+          "values": {}
+        },
+        {
+          "key": "k444",
+          "values": {}
+        },
+        {
+          "key": "k445",
+          "values": {}
+        },
+        {
+          "key": "k446",
+          "values": {}
+        },
+        {
+          "key": "k447",
+          "values": {}
+        },
+        {
+          "key": "k448",
+          "values": {}
+        },
+        {
+          "key": "k449",
+          "values": {}
+        },
+        {
+          "key": "k450",
+          "values": {}
+        },
+        {
+          "key": "k451",
+          "values": {}
+        },
+        {
+          "key": "k452",
+          "values": {}
+        },
+        {
+          "key": "k453",
+          "values": {}
+        },
+        {
+          "key": "k454",
+          "values": {}
+        },
+        {
+          "key": "k455",
+          "values": {}
+        },
+        {
+          "key": "k456",
+          "values": {}
+        },
+        {
+          "key": "k457",
+          "values": {}
+        },
+        {
+          "key": "k458",
+          "values": {}
+        },
+        {
+          "key": "k459",
+          "values": {}
+        },
+        {
+          "key": "k460",
+          "values": {}
+        },
+        {
+          "key": "k461",
+          "values": {}
+        },
+        {
+          "key": "k462",
+          "values": {}
+        },
+        {
+          "key": "k463",
+          "values": {}
+        },
+        {
+          "key": "k464",
+          "values": {}
+        },
+        {
+          "key": "k465",
+          "values": {}
+        },
+        {
+          "key": "k466",
+          "values": {}
+        },
+        {
+          "key": "k467",
+          "values": {}
+        },
+        {
+          "key": "k468",
+          "values": {}
+        },
+        {
+          "key": "k469",
+          "values": {}
+        },
+        {
+          "key": "k470",
+          "values": {}
+        },
+        {
+          "key": "k471",
+          "values": {}
+        },
+        {
+          "key": "k472",
+          "values": {}
+        },
+        {
+          "key": "k473",
+          "values": {}
+        },
+        {
+          "key": "k474",
+          "values": {}
+        },
+        {
+          "key": "k475",
+          "values": {}
+        },
+        {
+          "key": "k476",
+          "values": {}
+        },
+        {
+          "key": "k477",
+          "values": {}
+        },
+        {
+          "key": "k478",
+          "values": {}
+        },
+        {
+          "key": "k479",
+          "values": {}
+        },
+        {
+          "key": "k480",
+          "values": {}
+        },
+        {
+          "key": "k481",
+          "values": {}
+        },
+        {
+          "key": "k482",
+          "values": {}
+        },
+        {
+          "key": "k483",
+          "values": {}
+        },
+        {
+          "key": "k484",
+          "values": {}
+        },
+        {
+          "key": "k485",
+          "values": {}
+        },
+        {
+          "key": "k486",
+          "values": {}
+        },
+        {
+          "key": "k487",
+          "values": {}
+        },
+        {
+          "key": "k488",
+          "values": {}
+        },
+        {
+          "key": "k489",
+          "values": {}
+        },
+        {
+          "key": "k490",
+          "values": {}
+        },
+        {
+          "key": "k491",
+          "values": {}
+        },
+        {
+          "key": "k492",
+          "values": {}
+        },
+        {
+          "key": "k493",
+          "values": {}
+        },
+        {
+          "key": "k494",
+          "values": {}
+        },
+        {
+          "key": "k495",
+          "values": {}
+        },
+        {
+          "key": "k496",
+          "values": {}
+        },
+        {
+          "key": "k497",
+          "values": {}
+        },
+        {
+          "key": "k498",
+          "values": {}
+        },
+        {
+          "key": "k499",
+          "values": {}
+        },
+        {
+          "key": "k500",
+          "values": {}
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "MCP error -32602: Input validation error: Invalid arguments for tool upsert_rows: Too big: expected array to have <=500 items at rows"
+  },
+  "note": "501 rows is refused by the input schema before any handler"
+}

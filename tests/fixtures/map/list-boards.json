@@ -1,0 +1,27 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Fake Orders Map",
+    "desc": "placeholder description",
+    "children": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Fake Archive Week 1",
+        "desc": "placeholder description"
+      }
+    ]
+  },
+  { "id": "00000000-0000-4000-8000-000000000003", "name": "Fake Pinned Map", "pinned": true },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "name": "Fake Scratch Map",
+    "desc": "placeholder description",
+    "children": [
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "name": "AI Usage · test",
+        "desc": "API-equivalent AI usage, written by Corlecti Meter"
+      }
+    ]
+  }
+]

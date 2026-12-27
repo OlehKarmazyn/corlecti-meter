@@ -1,0 +1,102 @@
+{
+  "id": "query_dataset.order_created",
+  "layer": "handler",
+  "tool": "query_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "sku",
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "id": "qty",
+          "name": "Qty",
+          "type": "integer"
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "key": "a",
+          "values": {
+            "sku": "a"
+          }
+        },
+        {
+          "key": "b",
+          "values": {
+            "sku": "b"
+          }
+        },
+        {
+          "key": "c",
+          "values": {
+            "sku": "c"
+          }
+        }
+      ]
+    },
+    "rowTimes": {
+      "a": "2026-12-01T10:00:00.000Z",
+      "b": "2026-12-03T10:00:00.000Z",
+      "c": "2026-12-02T10:00:00.000Z"
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "query": {
+        "orderBy": [
+          {
+            "col": "_createdAt",
+            "dir": "desc"
+          }
+        ],
+        "limit": 2
+      }
+    }
+  },
+  "expect": {
+    "json": {
+      "columns": [
+        "key",
+        "sku",
+        "qty",
+        "note"
+      ],
+      "rows": [
+        [
+          "b",
+          "b",
+          null,
+          null
+        ],
+        [
+          "c",
+          "c",
+          null,
+          null
+        ]
+      ],
+      "truncated": true,
+      "cursor": "eyJ2IjoxLCJkIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwiaCI6ImFmNDNkOTIyYzc5NmJiMGIiLCJrIjpbIjIwMjYtMTItMDJUMTA6MDA6MDAuMDAwMDAwWiIsImMiXX0",
+      "schemaVersion": "715dc4f5f492",
+      "untrusted": true,
+      "source": "dataset",
+      "tool": "query_dataset",
+      "contract": "map-datasets@1"
+    }
+  },
+  "note": "orderBy _createdAt desc is the newest rows; the page carries a cursor and the times are not in the rows"
+}

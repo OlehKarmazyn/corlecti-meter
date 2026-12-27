@@ -1,0 +1,411 @@
+{
+  "host": "testhost",
+  "usage": {
+    "rows": [
+      {
+        "key": "2026-10-02|testhost|claude_code|alpha|claude-opus-5-5",
+        "values": {
+          "date": "2026-10-02",
+          "host": "testhost",
+          "tool": "claude_code",
+          "project": "alpha",
+          "model": "claude-opus-5-5",
+          "requests": 1,
+          "input": 1000,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "unpriced_tokens": 0,
+          "cost_usd": 0,
+          "cost_logged_usd": 0,
+          "cost_basis": "logged"
+        }
+      },
+      {
+        "key": "2026-10-05|testhost|claude_code|beta|claude-opus-5-5",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "tool": "claude_code",
+          "project": "beta",
+          "model": "claude-opus-5-5",
+          "requests": 1,
+          "input": 2000,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "unpriced_tokens": 0,
+          "cost_usd": 1,
+          "cost_logged_usd": 1,
+          "cost_basis": "logged"
+        }
+      },
+      {
+        "key": "2026-10-05|testhost|claude_code|beta|claude-sonnet-5-5",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "tool": "claude_code",
+          "project": "beta",
+          "model": "claude-sonnet-5-5",
+          "requests": 1,
+          "input": 500,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "unpriced_tokens": 0,
+          "cost_usd": 0,
+          "cost_logged_usd": 0,
+          "cost_basis": "logged"
+        }
+      },
+      {
+        "key": "2026-10-06|testhost|claude_code|alpha|claude-sonnet-5-5",
+        "values": {
+          "date": "2026-10-06",
+          "host": "testhost",
+          "tool": "claude_code",
+          "project": "alpha",
+          "model": "claude-sonnet-5-5",
+          "requests": 1,
+          "input": 3000,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "unpriced_tokens": 0,
+          "cost_usd": 1,
+          "cost_logged_usd": 1,
+          "cost_basis": "logged"
+        }
+      }
+    ],
+    "refused": []
+  },
+  "activity": {
+    "rows": [
+      {
+        "key": "2026-10-01|testhost",
+        "values": {
+          "date": "2026-10-01",
+          "host": "testhost",
+          "prompts": 1,
+          "requests": null,
+          "sessions": 0
+        }
+      },
+      {
+        "key": "2026-10-02|testhost",
+        "values": {
+          "date": "2026-10-02",
+          "host": "testhost",
+          "prompts": 0,
+          "requests": 1,
+          "sessions": 1
+        }
+      },
+      {
+        "key": "2026-10-05|testhost",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "prompts": 1,
+          "requests": 2,
+          "sessions": 2
+        }
+      },
+      {
+        "key": "2026-10-06|testhost",
+        "values": {
+          "date": "2026-10-06",
+          "host": "testhost",
+          "prompts": 0,
+          "requests": 1,
+          "sessions": 1
+        }
+      }
+    ],
+    "refused": []
+  },
+  "coveredUsage": ["2026-10-02", "2026-10-05", "2026-10-06"],
+  "coveredActivity": ["2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06"],
+  "firstRequestDay": "2026-10-02",
+  "prompts": {
+    "rows": [
+      {
+        "key": "2026-10-01|testhost|model|",
+        "values": {
+          "date": "2026-10-01",
+          "host": "testhost",
+          "kind": "model",
+          "name": null,
+          "prompts": 1
+        }
+      },
+      {
+        "key": "2026-10-01|testhost|project|alpha",
+        "values": {
+          "date": "2026-10-01",
+          "host": "testhost",
+          "kind": "project",
+          "name": "alpha",
+          "prompts": 1
+        }
+      },
+      {
+        "key": "2026-10-05|testhost|model|",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "kind": "model",
+          "name": null,
+          "prompts": 1
+        }
+      },
+      {
+        "key": "2026-10-05|testhost|project|beta",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "kind": "project",
+          "name": "beta",
+          "prompts": 1
+        }
+      }
+    ],
+    "refused": [],
+    "covered": ["2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06"]
+  },
+  "hours": {
+    "rows": [
+      {
+        "key": "2026-10-02|testhost",
+        "values": {
+          "date": "2026-10-02",
+          "host": "testhost",
+          "h00": 1,
+          "h01": 0,
+          "h02": 0,
+          "h03": 0,
+          "h04": 0,
+          "h05": 0,
+          "h06": 0,
+          "h07": 0,
+          "h08": 0,
+          "h09": 0,
+          "h10": 0,
+          "h11": 0,
+          "h12": 0,
+          "h13": 0,
+          "h14": 0,
+          "h15": 0,
+          "h16": 0,
+          "h17": 0,
+          "h18": 0,
+          "h19": 0,
+          "h20": 0,
+          "h21": 0,
+          "h22": 0,
+          "h23": 0
+        }
+      },
+      {
+        "key": "2026-10-05|testhost",
+        "values": {
+          "date": "2026-10-05",
+          "host": "testhost",
+          "h00": 0,
+          "h01": 0,
+          "h02": 0,
+          "h03": 0,
+          "h04": 0,
+          "h05": 0,
+          "h06": 0,
+          "h07": 0,
+          "h08": 0,
+          "h09": 0,
+          "h10": 0,
+          "h11": 0,
+          "h12": 1,
+          "h13": 0,
+          "h14": 0,
+          "h15": 0,
+          "h16": 1,
+          "h17": 0,
+          "h18": 0,
+          "h19": 0,
+          "h20": 0,
+          "h21": 0,
+          "h22": 0,
+          "h23": 0
+        }
+      },
+      {
+        "key": "2026-10-06|testhost",
+        "values": {
+          "date": "2026-10-06",
+          "host": "testhost",
+          "h00": 0,
+          "h01": 0,
+          "h02": 0,
+          "h03": 0,
+          "h04": 0,
+          "h05": 0,
+          "h06": 0,
+          "h07": 0,
+          "h08": 0,
+          "h09": 0,
+          "h10": 1,
+          "h11": 0,
+          "h12": 0,
+          "h13": 0,
+          "h14": 0,
+          "h15": 0,
+          "h16": 0,
+          "h17": 0,
+          "h18": 0,
+          "h19": 0,
+          "h20": 0,
+          "h21": 0,
+          "h22": 0,
+          "h23": 0
+        }
+      }
+    ],
+    "refused": [],
+    "covered": ["2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06"]
+  },
+  "limitsNow": {
+    "rows": [
+      {
+        "key": "five_hour",
+        "values": {
+          "window": "five_hour",
+          "used_pct": 12,
+          "resets_at": "2026-10-09T15:00:00.000Z",
+          "fetched_at": "2026-10-09T10:00:00.000Z",
+          "plan": null,
+          "problem": null,
+          "problem_since": null,
+          "claude_code_pct": null,
+          "cowork_pct": null,
+          "chat_pct": null,
+          "other_pct": null,
+          "usd_per_pct": null,
+          "usd_withheld": null,
+          "split_from": null,
+          "split_to": null,
+          "claude_code_usd": null,
+          "plan_origin": null
+        }
+      },
+      {
+        "key": "seven_day",
+        "values": {
+          "window": "seven_day",
+          "used_pct": 41,
+          "resets_at": "2026-10-14T20:00:00.000Z",
+          "fetched_at": "2026-10-09T10:00:00.000Z",
+          "plan": null,
+          "problem": null,
+          "problem_since": null,
+          "claude_code_pct": null,
+          "cowork_pct": null,
+          "chat_pct": null,
+          "other_pct": null,
+          "usd_per_pct": null,
+          "usd_withheld": null,
+          "split_from": null,
+          "split_to": null,
+          "claude_code_usd": null,
+          "plan_origin": null
+        }
+      }
+    ],
+    "refused": [],
+    "unknownProducts": 0,
+    "covered": ["current"]
+  },
+  "limits": {
+    "rows": [
+      {
+        "key": "2026-10-07",
+        "values": {
+          "week_end": "2026-10-07",
+          "week_start": "2026-09-30",
+          "used_pct": 18,
+          "cost_usd": null,
+          "usd_per_pct": null,
+          "claude_code_pct": null,
+          "cowork_pct": null,
+          "chat_pct": null,
+          "other_pct": null,
+          "complete": true,
+          "readings": 1,
+          "last_reading_at": "2026-10-02T10:00:00.000Z",
+          "plan": null,
+          "delta_pct": null,
+          "pace_pct": null,
+          "staleness_h": 130,
+          "first_reading_at": "2026-10-02T10:00:00.000Z",
+          "plan_origin": null,
+          "level_pct": 18,
+          "granted_pct": 0
+        }
+      },
+      {
+        "key": "2026-10-14",
+        "values": {
+          "week_end": "2026-10-14",
+          "week_start": "2026-10-07",
+          "used_pct": 41,
+          "cost_usd": 0,
+          "usd_per_pct": null,
+          "claude_code_pct": null,
+          "cowork_pct": null,
+          "chat_pct": null,
+          "other_pct": null,
+          "complete": false,
+          "readings": 1,
+          "last_reading_at": "2026-10-09T10:00:00.000Z",
+          "plan": null,
+          "delta_pct": 23,
+          "pace_pct": 23,
+          "staleness_h": null,
+          "first_reading_at": "2026-10-09T10:00:00.000Z",
+          "plan_origin": null,
+          "level_pct": 41,
+          "granted_pct": 0
+        }
+      }
+    ],
+    "refused": [],
+    "unknownProducts": 0,
+    "covered": ["2026-10-07", "2026-10-14"]
+  },
+  "limitCurve": {
+    "rows": [
+      {
+        "key": "2026-10-07|38",
+        "values": {
+          "week_end": "2026-10-07",
+          "hour": 38,
+          "at": "2026-10-02T10:00:00.000Z",
+          "used_pct": 18,
+          "granted_pct": null
+        }
+      },
+      {
+        "key": "2026-10-14|38",
+        "values": {
+          "week_end": "2026-10-14",
+          "hour": 38,
+          "at": "2026-10-09T10:00:00.000Z",
+          "used_pct": 41,
+          "granted_pct": null
+        }
+      }
+    ],
+    "refused": [],
+    "covered": ["2026-10-07", "2026-10-14"]
+  }
+}

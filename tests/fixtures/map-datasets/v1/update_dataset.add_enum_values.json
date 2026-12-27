@@ -1,0 +1,63 @@
+{
+  "id": "update_dataset.add_enum_values",
+  "layer": "handler",
+  "tool": "update_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "enum",
+          "values": [
+            "open",
+            "done"
+          ]
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "addEnumValues": {
+        "id": "status",
+        "values": [
+          "blocked",
+          "open",
+          "blocked"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "updated": "addEnumValues",
+      "schemaVersion": "cac8f254ebbf",
+      "attached": true,
+      "columns": [
+        {
+          "id": "status",
+          "type": "enum"
+        },
+        {
+          "id": "note",
+          "type": "text"
+        }
+      ],
+      "added": 1
+    }
+  },
+  "note": "appends values to an enum column: a present value is skipped and a repeat collapses; added is a count, no value echoed"
+}

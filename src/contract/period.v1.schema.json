@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "corlecti-meter/period@1",
+  "description": "One usage period (day, month, today, last7, last30) or the prompts-only activity record (kind activity: days of {date, prompts, requests}, no totals or rows). Money is API-equivalent dollars, never what was charged. Fields listed in non_additive must not be summed across rows or days. Evolution is additive: ignore unknown fields.",
+  "type": "object",
+  "required": ["schema", "period", "kind", "tz", "days", "generated_at"],
+  "properties": {
+    "schema": {
+      "const": "corlecti-meter/period@1"
+    },
+    "period": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": ["day", "month", "today", "last7", "last30", "activity"]
+    },
+    "tz": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["host", "tool", "coverage"],
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "coverage": {
+            "enum": ["full"]
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "cost_usd",
+        "cost_logged_usd",
+        "cost_basis",
+        "requests",
+        "prompts",
+        "tokens",
+        "unpriced_tokens",
+        "sessions",
+        "projects"
+      ],
+      "properties": {
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "cost_logged_usd": {
+          "type": ["number", "null"]
+        },
+        "cost_basis": {
+          "enum": ["cc_allocated", "logged_calibrated", "logged", "mixed"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "prompts": {
+          "type": "integer"
+        },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output", "cache_read", "cache_write"],
+          "properties": {
+            "input": {
+              "type": "integer"
+            },
+            "output": {
+              "type": "integer"
+            },
+            "cache_read": {
+              "type": "integer"
+            },
+            "cache_write": {
+              "type": "integer"
+            }
+          }
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "sessions": {
+          "type": "integer"
+        },
+        "projects": {
+          "type": "integer"
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date"],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "cost_usd": {
+            "type": ["number", "null"]
+          },
+          "cost_logged_usd": {
+            "type": ["number", "null"]
+          },
+          "requests": {
+            "type": "integer"
+          },
+          "prompts": {
+            "type": "integer"
+          },
+          "by_hour": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 24,
+            "maxItems": 24
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/row"
+            }
+          }
+        }
+      }
+    },
+    "non_additive": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pricing_version": {
+      "type": "string"
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["factor", "window", "by_model"],
+      "properties": {
+        "factor": {
+          "type": ["number", "null"]
+        },
+        "window": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            }
+          }
+        },
+        "by_model": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Informational: Claude Code cost-state over logged cost, measured over the 30 days ending at the period's end. A session without cost-state is priced at the factor of the 30 days ending at its own last day, so one day costs the same in every object; this block is not the factor a figure was computed with."
+    },
+    "rate_limits": {
+      "type": "object",
+      "required": ["hits", "last_reset_at"],
+      "properties": {
+        "hits": {
+          "type": "integer"
+        },
+        "last_reset_at": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "trend": {
+      "type": "object",
+      "required": ["previous_period", "cost_usd", "requests", "cost_change_pct"],
+      "properties": {
+        "previous_period": {
+          "type": "string"
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "cost_change_pct": {
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Parts the publisher left out, as paths, each independent of the other: `days[].rows` means the per-day project and model rows were removed to fit a block (day totals stay); `days[].by_hour` means the hour-of-day counts were left out because the target publishes without them (`byHour: false`). Absent when nothing was left out."
+    },
+    "settings": {
+      "type": "object",
+      "required": ["tz", "host", "projects"],
+      "description": "The settings the record was written under: `tz` the time zone, `host` the host label, `projects` the first 12 hex characters of a SHA-256 over the project allowlist and the aliases (and `byHour: false` when the target publishes without by_hour). Records with equal settings line up day by day; a record without it comes from an older build or a hand edit.",
+      "properties": {
+        "tz": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "projects": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "if": {
+    "required": ["kind"],
+    "properties": {
+      "kind": {
+        "const": "activity"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "totals": false,
+      "rows": false,
+      "days": {
+        "items": {
+          "required": ["date", "prompts", "requests"]
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "sources",
+      "totals",
+      "rows",
+      "non_additive",
+      "pricing_version",
+      "calibration",
+      "rate_limits",
+      "trend"
+    ],
+    "properties": {
+      "days": {
+        "items": {
+          "required": ["date", "cost_usd", "cost_logged_usd", "requests", "prompts"]
+        }
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "required": ["omitted"],
+          "properties": {
+            "omitted": {
+              "contains": {
+                "const": "days[].by_hour"
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "days": {
+              "items": {
+                "required": ["by_hour"]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": ["omitted"],
+          "properties": {
+            "omitted": {
+              "contains": {
+                "const": "days[].rows"
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "days": {
+              "items": {
+                "required": ["rows"]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": [
+        "host",
+        "tool",
+        "project",
+        "model",
+        "requests",
+        "cost_usd",
+        "cost_logged_usd",
+        "input",
+        "output",
+        "cache_read",
+        "cache_write",
+        "unpriced_tokens"
+      ],
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string",
+          "description": "A model id; `unplaced` is the cost-state of a session that logged no requests; `other` (with project `other`) is only the remainder row of a day."
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "cost_logged_usd": {
+          "type": ["number", "null"]
+        },
+        "input": {
+          "type": "integer"
+        },
+        "output": {
+          "type": "integer"
+        },
+        "cache_read": {
+          "type": "integer"
+        },
+        "cache_write": {
+          "type": "integer"
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "cost_basis": {
+          "enum": ["cc_allocated", "logged_calibrated", "logged", "mixed"],
+          "description": "How this row's cost was obtained. Present only on the unfolded day rows written for data tables."
+        }
+      }
+    }
+  }
+}

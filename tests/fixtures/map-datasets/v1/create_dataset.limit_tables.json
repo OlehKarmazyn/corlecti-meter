@@ -1,0 +1,48 @@
+{
+  "id": "create_dataset.limit_tables",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "extraTables": 3,
+    "entitlements": {
+      "datasets.max_per_account": 3
+    },
+    "env": {
+      "CORLECTI_USAGE_ENFORCED": "true"
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "This account already holds the most data tables its plan allows (3). Detached tables, whose block is no longer on a map, count toward it too. Nothing was created. Reuse an existing table instead."
+  },
+  "note": "the account's table ceiling (here 3, granted by the plan) refuses while usage is enforced"
+}

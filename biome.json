@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!**/package-lock.json",
+      "!tests/fixtures/map-datasets",
+      "!**/*.md",
+      "!design",
+      "!docs/img"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },
+  "linter": {
+    "enabled": true,
+    "rules": { "complexity": { "useMathMinMax": "off" } }
+  },
+  "javascript": { "formatter": { "quoteStyle": "double" } }
+}

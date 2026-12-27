@@ -1,0 +1,51 @@
+{
+  "id": "update_dataset.text",
+  "layer": "handler",
+  "tool": "update_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "title": "Spend 2",
+      "description": "Daily cost"
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "updated": "text",
+      "schemaVersion": "d2e7af138eea"
+    }
+  },
+  "note": "changes the block's title and description"
+}

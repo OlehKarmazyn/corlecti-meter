@@ -1,0 +1,46 @@
+{
+  "id": "update_dataset.invalid_enum_value",
+  "layer": "handler",
+  "tool": "update_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "status",
+          "name": "Status",
+          "type": "enum",
+          "values": [
+            "open",
+            "done"
+          ]
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "addEnumValues": {
+        "id": "status",
+        "values": [
+          "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+        ]
+      }
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "Each value to add must be 1 to 80 characters and hold no character that cannot be stored. Nothing was changed. Fix the values and send them again."
+  },
+  "note": "an enum value over 80 characters is refused without echoing it"
+}

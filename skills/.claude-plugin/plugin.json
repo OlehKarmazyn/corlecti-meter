@@ -1,0 +1,12 @@
+{
+  "name": "corlecti-meter",
+  "displayName": "Corlecti Meter",
+  "version": "0.2.0",
+  "description": "Set up and check Corlecti Meter: see which session emptied your Claude limit, ask it what a session did, and hear early when the week may not last. Kept on your Mac.",
+  "author": { "name": "Oleh Karmazyn", "url": "https://github.com/OlehKarmazyn" },
+  "homepage": "https://github.com/OlehKarmazyn/corlecti-meter#readme",
+  "repository": "https://github.com/OlehKarmazyn/corlecti-meter",
+  "license": "MIT",
+  "skills": "./",
+  "keywords": ["claude-code", "usage", "cost", "plan-limits", "macos", "menu-bar"]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "create_dataset.ok",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111"
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "positionX": 40,
+      "positionY": 50
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "datasetId": "$uuid:dataset",
+      "blockId": "$uuid:block",
+      "schemaVersion": "d2e7af138eea",
+      "columns": [
+        {
+          "id": "project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "note": "creates a table and its block; replies ids and column types, never a display name"
+}

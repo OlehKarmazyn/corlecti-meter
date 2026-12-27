@@ -1,0 +1,21 @@
+{
+  "id": "body.reserialised",
+  "layer": "body",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "kind": "reserialised",
+    "numbers": 250000
+  },
+  "expect": {
+    "rawBytesUnderCap": true,
+    "refusal": "too_large",
+    "answer": {
+      "status": 413,
+      "body": {
+        "error": "The request body is larger than 4 MiB. Send the work in smaller calls; a larger map is sent as several apply_map calls."
+      }
+    }
+  },
+  "note": "a body under the cap raw but over it once re-serialised is refused uncounted"
+}

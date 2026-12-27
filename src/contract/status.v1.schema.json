@@ -1,0 +1,599 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "corlecti-meter/status@1",
+  "description": "What the menu bar shows. Written by `meter status` and `meter sync`; read-only for everything else. Evolution is additive: ignore unknown fields.",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "today",
+    "last7",
+    "last30",
+    "lastIngestAt",
+    "lastPublishAt",
+    "rateLimit",
+    "valueMultiple",
+    "mapUrl",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "corlecti-meter/status@1"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "today": {
+      "$ref": "#/$defs/window"
+    },
+    "last7": {
+      "$ref": "#/$defs/window"
+    },
+    "last30": {
+      "$ref": "#/$defs/window"
+    },
+    "lastIngestAt": {
+      "type": ["string", "null"]
+    },
+    "lastPublishAt": {
+      "type": ["string", "null"]
+    },
+    "rateLimit": {
+      "type": ["object", "null"],
+      "required": ["hits", "lastAt", "resetsAt"],
+      "properties": {
+        "hits": {
+          "type": "integer"
+        },
+        "lastAt": {
+          "type": "string"
+        },
+        "resetsAt": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "valueMultiple": {
+      "type": ["number", "null"]
+    },
+    "mapUrl": {
+      "type": ["string", "null"]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notify": {
+      "type": "object",
+      "description": "config `notify`: the minutes of the notice about a session that has waited for long, null while it is off. Absent in files written by an older build.",
+      "required": ["asleepMinutes"],
+      "properties": {
+        "sessionDone": {
+          "type": "boolean",
+          "description": "`notify.sessionDone`: a notification when a session is done. Absent in files of an older build."
+        },
+        "sessionAsks": {
+          "type": "boolean",
+          "description": "`notify.sessionAsks`: a notification when a session waits for you. Absent in files of an older build."
+        },
+        "hooks": {
+          "type": "string",
+          "description": "The hooks of Claude Code those two come through: `installed`, `not installed`, `by hand`, `switched off`, or a sentence about what is gone. Absent in files of an older build."
+        },
+        "asleepMinutes": {
+          "type": ["integer", "null"]
+        },
+        "cacheExpires": {
+          "type": "boolean",
+          "description": "Config `notify.cacheExpires`: the notice about a cache that expires. Absent in files written by an older build."
+        },
+        "problem": {
+          "type": "object",
+          "description": "A notification is switched on and does not come: why, and since when. Absent while they work.",
+          "required": ["reason", "since"],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "since": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "waiting": {
+      "type": "object",
+      "description": "Which sessions of Claude Code had waited for `afterMinutes` or longer at `generatedAt`, the ones that cannot go on by themselves first, then the longest; no session id. An empty list: nobody waits. Absent: it could not be told which sessions live, the Claude Code source is off, or an older build wrote the file.",
+      "required": ["afterMinutes", "sessions"],
+      "properties": {
+        "afterMinutes": {
+          "type": "integer"
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["project", "kind", "inSubAgent", "openedAt", "since", "certainty", "until"],
+            "properties": {
+              "project": {
+                "type": ["string", "null"],
+                "description": "display name, never a path; null: the history does not know the session"
+              },
+              "kind": {
+                "enum": ["command", "tool", "background_command", "wakeup"]
+              },
+              "inSubAgent": {
+                "type": "boolean"
+              },
+              "openedAt": {
+                "type": "string",
+                "description": "when the call, the command or the wake-up was made; it can be long before `since`"
+              },
+              "since": {
+                "type": "string",
+                "description": "nothing has happened in the session since then"
+              },
+              "certainty": {
+                "enum": ["waits", "runs"],
+                "description": "`waits`: it cannot go on before that ends; `runs`: a background command runs and the session is silent, it may be a server left on"
+              },
+              "until": {
+                "type": ["string", "null"],
+                "description": "when a wake-up is due; null for every other kind"
+              }
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "description": "The subscription's limit use (config `limits.enabled`): per window the newest reading of any source (the status line, a typed reading, the usage endpoint with `limits.oauthUsage`) and, when the figures are not current, why and since when. Absent while the module is off, and in files written by an older build.",
+      "required": ["fetchedAt", "windows", "problem"],
+      "properties": {
+        "fetchedAt": {
+          "type": ["string", "null"]
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["window", "utilization", "resetsAt"],
+            "properties": {
+              "window": {
+                "type": "string"
+              },
+              "utilization": {
+                "type": "number"
+              },
+              "resetsAt": {
+                "type": ["string", "null"]
+              },
+              "source": {
+                "enum": ["statusline", "manual", "oauth"],
+                "description": "Where the window's newest reading came from. Local only: never published. Absent in files written by an older build."
+              }
+            }
+          }
+        },
+        "problem": {
+          "type": ["object", "null"],
+          "required": ["reason", "since"],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "since": {
+              "type": "string"
+            }
+          }
+        },
+        "plan": {
+          "type": "string",
+          "description": "The plan of the newest reading: the name typed as `limits.plan`, else as Anthropic names it (the profile's planDisplayName, for example Ultra), else the raw tier string, in words where the meter knows the tier (`Max 5x`, `Max 20x`); any other tier stays as it is. Read from the account profile Claude Code keeps (the two plan fields only) unless one is typed. Absent when that reading had no plan."
+        },
+        "publish": {
+          "type": "boolean",
+          "description": "Config `limits.publish`: whether a target with all projects may receive the plan-limit tables. Absent in files written by an older build."
+        },
+        "notify": {
+          "type": "object",
+          "description": "Config `limits.notify`: whether this Mac shows a notification before the 5-hour and the weekly limit run out, and, in `speed`, when the 5-hour limit burns fast, in `back`, when a used-up limit has reset. Absent in files written by an older build, as `speed` and `back` are in theirs.",
+          "required": ["fiveHour", "week"],
+          "properties": {
+            "fiveHour": { "type": "boolean" },
+            "week": { "type": "boolean" },
+            "speed": { "type": "boolean" },
+            "back": { "type": "boolean" }
+          }
+        },
+        "planOrigin": {
+          "enum": ["claude_code", "user"],
+          "description": "Where `plan` came from: Claude Code's profile, or the config (`limits.plan`). Local only: never published. Present with `plan`."
+        },
+        "idle": {
+          "type": "object",
+          "description": "The logs hold no use after `since` (the newest 7-day reading, or work that is part of it) and were read up to `until`, at least an hour later: the 7-day figure still stands then, as far as this Mac knows. Local only: never published. Absent otherwise and in files of an older build.",
+          "required": ["since", "until"],
+          "properties": {
+            "since": {
+              "type": "string"
+            },
+            "until": {
+              "type": "string"
+            }
+          }
+        },
+        "forecast": {
+          "type": "object",
+          "description": "What may be said of the running week at the average pace so far: whether it lasts until its reset (`lasts`), will be `close` or may run out before (`short`), `text`, the sentence the dashboard and the menu bar say it with, and the 7-day reset it is about. Absent while nothing can be said (under a day of readings, or a figure that is a day old) and in files of an older build.",
+          "required": ["verdict", "text", "resetsAt"],
+          "properties": {
+            "verdict": {
+              "enum": ["lasts", "close", "short"]
+            },
+            "text": {
+              "type": "string"
+            },
+            "resetsAt": {
+              "type": "string"
+            }
+          }
+        },
+        "grants": {
+          "type": "array",
+          "description": "The grants of the running windows, by window then time: part of a window's limit given back before its reset (a reading at least 5 points under the level of the window's readings with the same reset; a status-line reading only when the next reading confirms it), the level before (`beforePct`) and the reading after (`afterPct`). The window's `utilization` is the level after its last grant. Local only. Absent when there is none, and in files of an older build.",
+          "items": {
+            "type": "object",
+            "required": ["window", "at", "beforePct", "afterPct"],
+            "properties": {
+              "window": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "beforePct": {
+                "type": "number"
+              },
+              "afterPct": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "breakdown": {
+          "type": "object",
+          "description": "Only with `limits.oauthUsage`: the newest endpoint fetch's split of the week by product (the endpoint's `seven_day_breakdown`) with each part's API-equivalent dollars: Claude Code's cost over the split's window as the meter measures it, divided by its points of the limit, is `usdPerPercent`; every other product and `limitUsd` (100 points) are estimates at that price. All dollars are null and `withheld` names why when the base is under 5 points or the meter does not cover the window. Absent when that fetch had no split.",
+          "required": ["windowStartedAt", "asOf", "rows", "usdPerPercent", "limitUsd", "withheld"],
+          "properties": {
+            "windowStartedAt": {
+              "type": "string"
+            },
+            "asOf": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["key", "displayName", "percent", "percentOfLimit", "usd", "basis"],
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "displayName": {
+                    "type": "string"
+                  },
+                  "percent": {
+                    "type": "number"
+                  },
+                  "percentOfLimit": {
+                    "type": "number"
+                  },
+                  "usd": {
+                    "type": ["number", "null"]
+                  },
+                  "basis": {
+                    "enum": ["measured", "estimate"]
+                  }
+                }
+              }
+            },
+            "usdPerPercent": {
+              "type": ["number", "null"]
+            },
+            "limitUsd": {
+              "type": ["number", "null"]
+            },
+            "withheld": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "description": "The rhythm of the background job in seconds: between two reads of the logs, between two publishes, and the age after which each counts as late. The menu bar's Settings submenu checks `readSeconds`. Absent in files written by an older build.",
+      "additionalProperties": false,
+      "required": ["readSeconds", "publishSeconds", "readLateSeconds", "publishLateSeconds"],
+      "properties": {
+        "readSeconds": { "type": "integer" },
+        "publishSeconds": { "type": "integer" },
+        "readLateSeconds": { "type": "integer" },
+        "publishLateSeconds": { "type": "integer" }
+      }
+    },
+    "configPath": {
+      "type": "string",
+      "description": "The config file the meter read, for the menu bar's `Open config.json`. Present only when that file exists; absent in files written by an older build."
+    },
+    "figures": {
+      "type": "object",
+      "required": ["at", "of"],
+      "additionalProperties": false,
+      "properties": { "at": { "type": "string" }, "of": { "type": "string" } },
+      "description": "When every figure of the file but `limits` was counted (`at`), and a hash of what they were counted from (`of`). For the background job alone: while it holds, a run that reads the plan limits alone writes only `limits` and `generatedAt` anew. Absent in files written by an older build."
+    },
+    "unknownSettings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What the config file holds that this copy of the meter does not know, one sentence each: a typing error, or a setting of a newer version. While it is there the background job reads the logs and publishes nothing. Absent when everything is known, and in files written by an older build."
+    },
+    "noLogs": {
+      "const": true,
+      "description": "true only while no log was ever read and Claude Code has left none on this Mac (it has not run here yet): a null `lastIngestAt` is then not a failure. Absent otherwise, and in files written by an older build."
+    },
+    "remotes": {
+      "type": "array",
+      "description": "The enabled remotes (config `remotes`) whose last pull failed, each with the time of the first failure since the last success. Absent when none failed, and in files written by an older build.",
+      "items": {
+        "type": "object",
+        "required": ["label", "since"],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timezone": {
+      "type": "string",
+      "description": "The meter's configured IANA time zone. The menu bar plugin dates the slots of its spark line in it. Absent in files written by an older build."
+    },
+    "display": {
+      "type": "object",
+      "description": "The config's resolved `menuBar` (every sub-key present): what the menu bar plugin shows and what its Display submenu checks. Absent in files written by an older build.",
+      "required": ["title", "windows", "show", "tokens"],
+      "properties": {
+        "title": {
+          "type": "object",
+          "required": ["metric", "window", "second"],
+          "properties": {
+            "metric": { "enum": ["cost", "prompts", "requests", "tokens", "sessions", "limit7d", "limit5h"] },
+            "window": { "enum": ["today", "last7", "last30"] },
+            "second": {
+              "enum": ["cost", "prompts", "requests", "tokens", "sessions", "limit7d", "limit5h", null]
+            }
+          }
+        },
+        "windows": {
+          "type": "array",
+          "minItems": 1,
+          "description": "the windows to show, in the fixed order today, last7, last30",
+          "items": { "enum": ["today", "last7", "last30"] }
+        },
+        "show": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "prompts",
+              "requests",
+              "tokens",
+              "sessions",
+              "trend",
+              "spark",
+              "topProjects",
+              "topModels",
+              "limits"
+            ]
+          }
+        },
+        "tokens": { "enum": ["output", "split", "inOut", "total"] }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "description": "Every publish target in config order: its board link, its last publish and every project of the store with its cost of the last 30 days and whether the target publishes it. Absent in files written by an older build.",
+      "items": {
+        "type": "object",
+        "required": ["name", "mapUrl", "lastPublishAt", "projects"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["file"],
+            "description": "the target's kind when it is not a Corlecti Map board: `file` writes the tables to a local folder (no board, so `mapUrl` and `lastPublishAt` are null). Absent on a Map target and in files of an older build."
+          },
+          "board": {
+            "const": false,
+            "description": "false only on a Map target that names no board: nothing is published there. Absent otherwise, and in files of an older build."
+          },
+          "mapUrl": {
+            "type": ["string", "null"]
+          },
+          "lastPublishAt": {
+            "type": ["string", "null"],
+            "description": "the newest write of any block of this target's board, even of a run that refused a block: it is not a claim that everything was published; `lastRun` says how the run went"
+          },
+          "lastRun": {
+            "type": ["object", "null"],
+            "description": "What the newest real `meter sync` did for this target; null when none ran. Added by `meter status` from the store, so a status refresh keeps it. Absent in files of an older build and in `meter projects --json`.",
+            "required": ["at", "outcome"],
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "outcome": {
+                "enum": ["ok", "refused", "failed"],
+                "description": "ok: every block of the target was written or unchanged; refused: the publish was refused (no key, no board, https, a block over the size limit, a guard); failed: any other error"
+              }
+            }
+          },
+          "enabled": {
+            "const": false,
+            "description": "false only when the target is off (config `publish.<name>.enabled`): sync skips it. Absent while it is on, and in files of an older build."
+          },
+          "items": {
+            "type": "array",
+            "description": "The switches of this target that can be clicked, in the menu's order: the config value (`on`) and whether the target really receives the table (`sent`; a switch that is on may still send nothing, for example a project-list board and the limit tables). Added by `meter status` from the config. Absent in files of an older build.",
+            "items": {
+              "type": "object",
+              "required": ["key", "label", "on", "sent"],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "the dotted settable key, `publish.<name>.byHour` or `publish.<name>.tables.<slot>`"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "on": {
+                  "type": "boolean"
+                },
+                "sent": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "projectsMode": {
+            "enum": ["all", "list"],
+            "description": "all: the target publishes every project of the store (there is no list to click on); list: only the projects its list names. Absent in files of an older build, which a reader treats as list."
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "cost30", "on"],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "cost30": {
+                  "type": ["number", "null"],
+                  "description": "null when all of the project's usage is unpriced; 0 when it had none"
+                },
+                "on": {
+                  "type": "boolean"
+                },
+                "roots": {
+                  "type": "integer",
+                  "description": "present only when more than one (so 2 or more) project root has this display name: listing the name publishes all of them, summed"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "top": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["name", "cost_usd", "requests"],
+        "properties": {
+          "name": { "type": "string" },
+          "cost_usd": { "type": ["number", "null"] },
+          "requests": { "type": "integer" }
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "required": ["cost_usd", "requests", "prompts"],
+      "properties": {
+        "cost_usd": {
+          "type": ["number", "null"]
+        },
+        "requests": {
+          "type": "integer"
+        },
+        "prompts": {
+          "type": "integer"
+        },
+        "sessions": {
+          "type": "integer",
+          "description": "totals.sessions of the period. Absent in files of an older build."
+        },
+        "unpriced_tokens": {
+          "type": "integer"
+        },
+        "top_projects": {
+          "$ref": "#/$defs/top"
+        },
+        "top_models": {
+          "$ref": "#/$defs/top"
+        },
+        "trend": {
+          "type": "object",
+          "description": "last7 and last30 only: the previous period of equal length. Never on today.",
+          "required": ["previous_cost_usd", "cost_change_pct"],
+          "properties": {
+            "previous_cost_usd": { "type": ["number", "null"] },
+            "cost_change_pct": { "type": ["number", "null"] }
+          }
+        },
+        "by_hour": {
+          "type": "array",
+          "description": "today only: requests per local clock hour.",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": { "type": "integer" }
+        },
+        "daily": {
+          "type": "array",
+          "description": "last7 and last30 only: cost per day in date order.",
+          "items": {
+            "type": "object",
+            "required": ["date", "cost_usd"],
+            "properties": {
+              "date": { "type": "string" },
+              "cost_usd": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "description": "The period's token totals. `output` is a lower bound (transcripts hold a placeholder until the last copy). Absent in files written by an older build.",
+          "required": ["input", "output", "cache_read", "cache_write"],
+          "properties": {
+            "input": {
+              "type": "integer"
+            },
+            "output": {
+              "type": "integer"
+            },
+            "cache_read": {
+              "type": "integer"
+            },
+            "cache_write": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

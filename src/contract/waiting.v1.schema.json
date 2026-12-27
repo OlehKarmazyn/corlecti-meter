@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "corlecti-meter/waiting@1",
+  "description": "Which sessions have been waiting for long, and what for. Printed by `meter waiting --json`; it stays on this Mac. Every time is ISO in UTC. Evolution is additive: ignore unknown fields.",
+  "type": "object",
+  "required": ["schema", "generated_at", "timezone", "after_min", "woke_at", "live", "not_told", "sessions"],
+  "properties": {
+    "schema": {
+      "const": "corlecti-meter/waiting@1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "after_min": {
+      "description": "Minutes of silence from which on a session is named.",
+      "type": "integer"
+    },
+    "woke_at": {
+      "description": "When the Mac last woke up: no wait is counted from before it. Null: not since it started.",
+      "type": ["string", "null"]
+    },
+    "live": {
+      "description": "Sessions of Claude Code that run on this Mac, waiting or not.",
+      "type": "integer"
+    },
+    "not_told": {
+      "description": "Session files, or running sessions, that this version cannot read: nothing is said of them.",
+      "type": "integer"
+    },
+    "sessions": {
+      "description": "The ones that cannot go on by themselves first, then the longest. Empty: nobody waits.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "project",
+          "kind",
+          "in_sub_agent",
+          "opened_at",
+          "since",
+          "waited_min",
+          "certainty",
+          "until"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "project": {
+            "description": "Display name, never a path. Null: the history does not know the session.",
+            "type": ["string", "null"]
+          },
+          "kind": {
+            "enum": ["command", "tool", "background_command", "wakeup"]
+          },
+          "in_sub_agent": {
+            "type": "boolean"
+          },
+          "opened_at": {
+            "description": "When the call, the command or the wake-up was made: it can be long before `since`.",
+            "type": "string"
+          },
+          "since": {
+            "description": "Nothing has happened in the session since then.",
+            "type": "string"
+          },
+          "waited_min": {
+            "description": "Whole minutes from `since` on, rounded down. Of `runs` it is not said that the session waits.",
+            "type": "integer"
+          },
+          "certainty": {
+            "description": "`waits`: it cannot go on before that ends. `runs`: a background command runs and the session is silent; it may be a server left on.",
+            "enum": ["waits", "runs"]
+          },
+          "until": {
+            "description": "When a wake-up is due; null for every other kind.",
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "corlecti-meter",
+  "version": "0.2.0",
+  "description": "See which session emptied your Claude limit. A macOS meter for Claude Code that also warns early when the week may not last, and keeps usage and API-equivalent cost in a local SQLite store.",
+  "keywords": [
+    "claude-code",
+    "usage",
+    "cost",
+    "macos",
+    "menu-bar",
+    "swiftbar",
+    "sqlite",
+    "plan-limits",
+    "corlecti"
+  ],
+  "homepage": "https://github.com/OlehKarmazyn/corlecti-meter#readme",
+  "bugs": {
+    "url": "https://github.com/OlehKarmazyn/corlecti-meter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OlehKarmazyn/corlecti-meter.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "corlecti-meter": "dist/cli.js",
+    "meter": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "pricing",
+    "skills",
+    "swiftbar",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist build && tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "test": "rm -rf build && tsc -p tests/tsconfig.json && node scripts/run-tests.mjs 'build/test/tests/**/*.test.js'",
+    "test:light": "rm -rf build && tsc -p tests/tsconfig.json && node scripts/run-tests.mjs --light",
+    "gate": "npm run build && npm run lint && npm test",
+    "prepublishOnly": "npm run gate"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

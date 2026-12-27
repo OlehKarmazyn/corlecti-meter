@@ -1,0 +1,31 @@
+{
+  "id": "create_dataset.invalid_columns",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111"
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "The columns are not a valid list: 1 to 50 columns, each with a unique id, a name and one of these types: text, number, integer, money, boolean, date, datetime, enum. A column id may not be \"key\" or \"row_key\": every row already has its key. Fix the list and send it again."
+  },
+  "note": "two columns with one id are refused"
+}

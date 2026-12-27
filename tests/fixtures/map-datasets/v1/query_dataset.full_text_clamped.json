@@ -1,0 +1,605 @@
+{
+  "id": "query_dataset.full_text_clamped",
+  "layer": "handler",
+  "tool": "query_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "key": "r00",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r01",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r02",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r03",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r04",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r05",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r06",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r07",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r08",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r09",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r10",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r11",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r12",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r13",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r14",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r15",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r16",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r17",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r18",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r19",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r20",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r21",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r22",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r23",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r24",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r25",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r26",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r27",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r28",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r29",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r30",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r31",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r32",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r33",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r34",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r35",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r36",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r37",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r38",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r39",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r40",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r41",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r42",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r43",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r44",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r45",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r46",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r47",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r48",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r49",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r50",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r51",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r52",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r53",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r54",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r55",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r56",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r57",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r58",
+          "values": {
+            "note": "a"
+          }
+        },
+        {
+          "key": "r59",
+          "values": {
+            "note": "a"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "fullText": true,
+      "query": {
+        "limit": 49
+      }
+    }
+  },
+  "expect": {
+    "json": {
+      "columns": [
+        "key",
+        "note"
+      ],
+      "rows": [
+        [
+          "r00",
+          "a"
+        ],
+        [
+          "r01",
+          "a"
+        ],
+        [
+          "r02",
+          "a"
+        ],
+        [
+          "r03",
+          "a"
+        ],
+        [
+          "r04",
+          "a"
+        ],
+        [
+          "r05",
+          "a"
+        ],
+        [
+          "r06",
+          "a"
+        ],
+        [
+          "r07",
+          "a"
+        ],
+        [
+          "r08",
+          "a"
+        ],
+        [
+          "r09",
+          "a"
+        ],
+        [
+          "r10",
+          "a"
+        ],
+        [
+          "r11",
+          "a"
+        ],
+        [
+          "r12",
+          "a"
+        ],
+        [
+          "r13",
+          "a"
+        ],
+        [
+          "r14",
+          "a"
+        ],
+        [
+          "r15",
+          "a"
+        ],
+        [
+          "r16",
+          "a"
+        ],
+        [
+          "r17",
+          "a"
+        ],
+        [
+          "r18",
+          "a"
+        ],
+        [
+          "r19",
+          "a"
+        ],
+        [
+          "r20",
+          "a"
+        ],
+        [
+          "r21",
+          "a"
+        ],
+        [
+          "r22",
+          "a"
+        ],
+        [
+          "r23",
+          "a"
+        ],
+        [
+          "r24",
+          "a"
+        ],
+        [
+          "r25",
+          "a"
+        ],
+        [
+          "r26",
+          "a"
+        ],
+        [
+          "r27",
+          "a"
+        ],
+        [
+          "r28",
+          "a"
+        ],
+        [
+          "r29",
+          "a"
+        ],
+        [
+          "r30",
+          "a"
+        ],
+        [
+          "r31",
+          "a"
+        ],
+        [
+          "r32",
+          "a"
+        ],
+        [
+          "r33",
+          "a"
+        ],
+        [
+          "r34",
+          "a"
+        ],
+        [
+          "r35",
+          "a"
+        ],
+        [
+          "r36",
+          "a"
+        ],
+        [
+          "r37",
+          "a"
+        ],
+        [
+          "r38",
+          "a"
+        ],
+        [
+          "r39",
+          "a"
+        ],
+        [
+          "r40",
+          "a"
+        ],
+        [
+          "r41",
+          "a"
+        ],
+        [
+          "r42",
+          "a"
+        ],
+        [
+          "r43",
+          "a"
+        ],
+        [
+          "r44",
+          "a"
+        ],
+        [
+          "r45",
+          "a"
+        ],
+        [
+          "r46",
+          "a"
+        ],
+        [
+          "r47",
+          "a"
+        ]
+      ],
+      "truncated": true,
+      "cursor": "eyJ2IjoxLCJkIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwiaCI6IjQ0MTM2ZmEzNTViMzY3OGEiLCJrIjpbInI0NyJdfQ",
+      "schemaVersion": "39ca0586e30a",
+      "notes": [
+        "limit clamped to 48 with fullText; continue with cursor"
+      ],
+      "untrusted": true,
+      "source": "dataset",
+      "tool": "query_dataset",
+      "contract": "map-datasets@1"
+    }
+  },
+  "note": "fullText with a limit over the full-text page size runs at that size; a page the clamp cut carries notes naming the cursor (additive in map-datasets@1)"
+}

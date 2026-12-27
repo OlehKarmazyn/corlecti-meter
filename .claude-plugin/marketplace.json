@@ -1,0 +1,12 @@
+{
+  "name": "corlecti-meter",
+  "description": "Corlecti Meter for Claude Code on macOS: one plugin with three skills, setup, doctor and ask.",
+  "owner": { "name": "Oleh Karmazyn" },
+  "plugins": [
+    {
+      "name": "corlecti-meter",
+      "source": "./skills",
+      "description": "Set up and check Corlecti Meter: see which session emptied your Claude limit, ask it what a session did, and hear early when the week may not last. Kept on your Mac."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "create_dataset.parent",
+  "layer": "handler",
+  "tool": "create_dataset",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "parentBlock": "55555555-5555-4555-8555-555555555555"
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ],
+      "parentId": "55555555-5555-4555-8555-555555555555"
+    }
+  },
+  "expect": {
+    "json": {
+      "contract": "map-datasets@1",
+      "datasetId": "$uuid:dataset",
+      "blockId": "$uuid:block",
+      "schemaVersion": "d2e7af138eea",
+      "columns": [
+        {
+          "id": "project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "note": "parentId names a block of this map: the table's block hangs under it, and the reply is create_dataset's own"
+}

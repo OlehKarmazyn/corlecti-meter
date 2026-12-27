@@ -1,0 +1,712 @@
+{
+  "schema": "corlecti-meter/tables@1",
+  "tablesVersion": "1",
+  "tables": [
+    {
+      "slot": "usage",
+      "title": "Usage by day",
+      "source": "corlecti-meter:usage@1",
+      "key": ["date", "host", "tool", "project", "model"],
+      "columns": [
+        {
+          "id": "date",
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "host",
+          "name": "Host",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "tool",
+          "name": "Tool",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "requests",
+          "name": "Requests",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "input",
+          "name": "Input tokens (uncached)",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "output",
+          "name": "Output tokens",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cache_read",
+          "name": "Cache read tokens",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cache_write",
+          "name": "Cache write tokens",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "unpriced_tokens",
+          "name": "Unpriced tokens",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cost_usd",
+          "name": "Cost (API-equivalent)",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cost_logged_usd",
+          "name": "Logged cost",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cost_basis",
+          "name": "Cost basis",
+          "type": "text",
+          "nullable": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slot": "activity",
+      "title": "Activity by day",
+      "source": "corlecti-meter:activity@1",
+      "key": ["date", "host"],
+      "columns": [
+        {
+          "id": "date",
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "host",
+          "name": "Host",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "prompts",
+          "name": "Prompts",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "requests",
+          "name": "Requests",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "sessions",
+          "name": "Sessions started",
+          "type": "integer",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "slot": "prompts",
+      "title": "Prompts by day",
+      "source": "corlecti-meter:prompts@1",
+      "key": ["date", "host", "kind", "name"],
+      "columns": [
+        {
+          "id": "date",
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "host",
+          "name": "Host",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "kind",
+          "name": "Kind",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "text",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "prompts",
+          "name": "Prompts",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slot": "hours",
+      "title": "Requests by hour",
+      "source": "corlecti-meter:hours@1",
+      "key": ["date", "host"],
+      "columns": [
+        {
+          "id": "date",
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "host",
+          "name": "Host",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "h00",
+          "name": "00:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h01",
+          "name": "01:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h02",
+          "name": "02:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h03",
+          "name": "03:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h04",
+          "name": "04:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h05",
+          "name": "05:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h06",
+          "name": "06:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h07",
+          "name": "07:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h08",
+          "name": "08:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h09",
+          "name": "09:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h10",
+          "name": "10:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h11",
+          "name": "11:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h12",
+          "name": "12:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h13",
+          "name": "13:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h14",
+          "name": "14:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h15",
+          "name": "15:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h16",
+          "name": "16:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h17",
+          "name": "17:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h18",
+          "name": "18:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h19",
+          "name": "19:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h20",
+          "name": "20:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h21",
+          "name": "21:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h22",
+          "name": "22:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "h23",
+          "name": "23:00",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slot": "limits",
+      "title": "Plan limits by week",
+      "source": "corlecti-meter:limits@1",
+      "key": ["week_end"],
+      "columns": [
+        {
+          "id": "week_end",
+          "name": "Week ends",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "week_start",
+          "name": "Week starts",
+          "type": "date",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "used_pct",
+          "name": "Weekly limit used, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cost_usd",
+          "name": "Claude Code cost in the week (API-equivalent)",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "usd_per_pct",
+          "name": "Claude Code cost per 1% of the limit",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "claude_code_pct",
+          "name": "Claude Code, % of limit",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cowork_pct",
+          "name": "Cowork, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "chat_pct",
+          "name": "Chats, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "other_pct",
+          "name": "Other, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "complete",
+          "name": "Week finished",
+          "type": "boolean",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "readings",
+          "name": "Readings",
+          "type": "integer",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "last_reading_at",
+          "name": "Last reading",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "plan",
+          "name": "Plan",
+          "type": "text",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "delta_pct",
+          "name": "Change from previous week, points",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "pace_pct",
+          "name": "Ahead of previous week at this hour, points",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "staleness_h",
+          "name": "Hours after last reading",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "first_reading_at",
+          "name": "First reading",
+          "type": "datetime",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "plan_origin",
+          "name": "Plan from",
+          "type": "text",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "level_pct",
+          "name": "Weekly limit used at the end, %",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "id": "granted_pct",
+          "name": "Given back in the week, points",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "slot": "limitsNow",
+      "title": "Plan limits now",
+      "source": "corlecti-meter:limitsNow@1",
+      "key": ["window"],
+      "columns": [
+        {
+          "id": "window",
+          "name": "Window",
+          "type": "text",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "used_pct",
+          "name": "Used, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "resets_at",
+          "name": "Resets",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "fetched_at",
+          "name": "Fetched",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "plan",
+          "name": "Plan",
+          "type": "text",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "problem",
+          "name": "Not current because",
+          "type": "text",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "problem_since",
+          "name": "Not current since",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "claude_code_pct",
+          "name": "Claude Code, % of limit",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "cowork_pct",
+          "name": "Cowork, % of limit",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "chat_pct",
+          "name": "Chats, % of limit",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "other_pct",
+          "name": "Other, % of limit",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "usd_per_pct",
+          "name": "Cost per 1% (Claude Code measured)",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "usd_withheld",
+          "name": "No estimate because",
+          "type": "text",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "split_from",
+          "name": "Split from",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "split_to",
+          "name": "Split to",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "claude_code_usd",
+          "name": "Claude Code measured dollars (split window)",
+          "type": "money",
+          "currency": "USD",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "plan_origin",
+          "name": "Plan from",
+          "type": "text",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "slot": "limitCurve",
+      "title": "Plan limit by hour of week",
+      "source": "corlecti-meter:limitCurve@1",
+      "key": ["week_end", "hour"],
+      "columns": [
+        {
+          "id": "week_end",
+          "name": "Week ends",
+          "type": "date",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "hour",
+          "name": "Hour of week",
+          "type": "integer",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "id": "at",
+          "name": "Hour starts",
+          "type": "datetime",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "used_pct",
+          "name": "Weekly limit used, %",
+          "type": "number",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "id": "granted_pct",
+          "name": "Given back in the hour, points",
+          "type": "number",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "corlecti-meter/status@1",
+  "generatedAt": "2026-10-09T12:00:00.000Z",
+  "today": { "cost_usd": 12.34, "requests": 40, "prompts": 6 },
+  "last7": { "cost_usd": 80.12, "requests": 300, "prompts": 40 },
+  "last30": { "cost_usd": 300, "requests": 1200, "prompts": 160 },
+  "lastIngestAt": "2026-10-09T10:00:00.000Z",
+  "lastPublishAt": null,
+  "rateLimit": null,
+  "valueMultiple": 3.5,
+  "mapUrl": "https://map.example.test/board/board-a",
+  "targets": [
+    {
+      "name": "default",
+      "mapUrl": "https://map.example.test/board/board-a",
+      "lastPublishAt": null,
+      "lastRun": { "at": "2026-10-09T11:00:00.000Z", "outcome": "ok" },
+      "projects": []
+    },
+    {
+      "name": "local",
+      "mapUrl": null,
+      "lastPublishAt": null,
+      "lastRun": { "at": "2026-10-09T11:00:00.000Z", "outcome": "ok" },
+      "projects": []
+    }
+  ],
+  "warnings": []
+}

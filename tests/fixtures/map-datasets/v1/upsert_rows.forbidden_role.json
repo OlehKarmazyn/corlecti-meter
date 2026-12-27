@@ -1,0 +1,58 @@
+{
+  "id": "upsert_rows.forbidden_role",
+  "layer": "handler",
+  "tool": "upsert_rows",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "caller": "viewer",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Spend",
+      "columns": [
+        {
+          "id": "project",
+          "name": "Project",
+          "type": "text"
+        },
+        {
+          "id": "model",
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "id": "cost",
+          "name": "Cost",
+          "type": "number"
+        },
+        {
+          "id": "day",
+          "name": "Day",
+          "type": "date"
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "rows": [
+        {
+          "key": "r1",
+          "values": {
+            "project": "alpha",
+            "model": "opus",
+            "cost": 3,
+            "day": "2026-09-02"
+          }
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "Your role or reach on this map does not allow that. A viewer or commenter cannot change a data table. An editor can push rows and change the title, description or view, and create a table unless the credential is limited to a branch; deleting rows and changing columns are the map's owner's. Nothing was changed. If you need that, ask the map's owner."
+  },
+  "note": "a viewer cannot push rows"
+}

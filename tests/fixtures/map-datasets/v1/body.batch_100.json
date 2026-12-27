@@ -1,0 +1,15 @@
+{
+  "id": "body.batch_100",
+  "layer": "body",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "kind": "batch",
+    "messages": 100
+  },
+  "expect": {
+    "refusal": null,
+    "answer": null
+  },
+  "note": "a batch of exactly 100 messages is admitted to the quota"
+}

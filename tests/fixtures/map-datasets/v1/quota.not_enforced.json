@@ -1,0 +1,29 @@
+{
+  "id": "quota.not_enforced",
+  "layer": "quota",
+  "tool": "(any)",
+  "setup": {},
+  "request": {
+    "calls": [
+      {
+        "id": 1,
+        "name": "query_dataset"
+      }
+    ],
+    "quota": {
+      "dayUsed": 100,
+      "dayLimit": 100,
+      "weekUsed": 120,
+      "weekLimit": 500,
+      "dayResetsAt": "2026-10-20T00:00:00.000Z",
+      "weekResetsAt": "2026-10-26T00:00:00.000Z"
+    },
+    "enforced": false,
+    "resolved": true
+  },
+  "expect": {
+    "counted": 1,
+    "verdict": "admit"
+  },
+  "note": "with enforcement off nothing is refused over an amount"
+}

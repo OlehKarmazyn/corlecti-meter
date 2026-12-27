@@ -1,0 +1,76 @@
+{
+  "id": "upsert_rows.key_template_invalid",
+  "layer": "handler",
+  "tool": "upsert_rows",
+  "setup": {
+    "boardId": "11111111-1111-4111-8111-111111111111",
+    "table": {
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "blockId": "33333333-3333-4333-8333-333333333333",
+      "title": "Ledger",
+      "columns": [
+        {
+          "id": "sku",
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "id": "qty",
+          "name": "Qty",
+          "type": "integer"
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "key": "zay-20261205-1",
+          "values": {
+            "sku": "a"
+          }
+        },
+        {
+          "key": "zay-20261205-3",
+          "values": {
+            "sku": "b"
+          }
+        },
+        {
+          "key": "zay-20261204-9",
+          "values": {
+            "sku": "c"
+          }
+        },
+        {
+          "key": "note",
+          "values": {
+            "sku": "d"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "arguments": {
+      "boardId": "11111111-1111-4111-8111-111111111111",
+      "datasetId": "22222222-2222-4222-8222-222222222222",
+      "keyTemplate": "no-slot",
+      "idempotencyKey": "k1",
+      "rows": [
+        {
+          "values": {
+            "sku": "x"
+          }
+        }
+      ]
+    }
+  },
+  "expect": {
+    "isError": true,
+    "text": "keyTemplate must hold exactly one {n} or {n:W} (W 1 to 9) and no other brace, with at most 185 characters around it and no control character; with it, rows carry values only (no key) and mode is insert or left out. Nothing was written. Fix the call and send it again."
+  },
+  "note": "a template without exactly one slot is refused whole, and the refusal never quotes it"
+}

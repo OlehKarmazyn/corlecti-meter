@@ -1,0 +1,22 @@
+{
+  "schema": "corlecti-meter/status@1",
+  "generatedAt": "2026-10-09T12:00:00.000Z",
+  "today": { "cost_usd": null, "requests": 40, "prompts": 6 },
+  "last7": { "cost_usd": null, "requests": 300, "prompts": 40 },
+  "last30": { "cost_usd": null, "requests": 1200, "prompts": 160 },
+  "lastIngestAt": "2026-10-09T10:00:00.000Z",
+  "lastPublishAt": null,
+  "rateLimit": null,
+  "valueMultiple": null,
+  "mapUrl": null,
+  "targets": [
+    {
+      "name": "default",
+      "mapUrl": null,
+      "lastPublishAt": null,
+      "lastRun": null,
+      "projects": [{ "name": "app", "cost30": null, "on": true }]
+    }
+  ],
+  "warnings": []
+}
