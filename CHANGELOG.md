@@ -4,6 +4,10 @@ All notable changes to Corlecti Meter are listed here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+
+- The npm keywords name Claude, token usage, rate limits and usage limits; the README's link to Corlecti Map opens its product page.
+
 ## [0.2.0] - 2026-12-27
 
 The first public release.

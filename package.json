@@ -11,7 +11,11 @@
     "swiftbar",
     "sqlite",
     "plan-limits",
-    "corlecti"
+    "corlecti",
+    "claude",
+    "token-usage",
+    "rate-limit",
+    "usage-limit"
   ],
   "homepage": "https://github.com/OlehKarmazyn/corlecti-meter#readme",
   "bugs": {

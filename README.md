@@ -88,7 +88,7 @@ Costs and counts reach back to the first chat you still have at the setup; the l
 
 ## Show it, or ask about it
 
-Both need a board of [Corlecti Map](https://map.corlecti.com), a separate hosted product of mine.
+Both need a board of [Corlecti Map](https://mapsite.corlecti.com), a separate hosted product of mine.
 
 <p align="center">
   <picture>
