@@ -21,7 +21,8 @@ export function registryFor(fake: FakeMap, readKey: SinkDeps["readKey"] = async 
   return [
     ...commands.filter((c) => !sink.has(c.name.join(" "))),
     publishCommand(deps),
-    syncCommand(deps),
+    // long after boot, whatever machine runs the test: just after boot the job starts no full sync
+    syncCommand({ ...deps, uptimeSeconds: () => 86400 }),
     mapInitCommand(deps),
     repriceCommand(deps),
   ];

@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { main } from "../../src/cli/index.js";
+import { type Command, main } from "../../src/cli/index.js";
 import { ensurePricingVersion } from "../../src/pricing/version.js";
 import { openStore, upsertRequests } from "../../src/store/index.js";
 
@@ -28,18 +28,27 @@ export function tempEnv(config: Record<string, unknown> = {}): Env {
   return { dir, db: join(dir, "m.db"), config: file };
 }
 
-export async function run(argv: string[], env: Env, now = "2026-10-09T12:00:00Z"): Promise<Result> {
+export async function run(
+  argv: string[],
+  env: Env,
+  now = "2026-10-09T12:00:00Z",
+  registry?: Command[],
+): Promise<Result> {
   let out = "";
   let err = "";
-  const code = await main(argv, {
-    out: (text) => {
-      out += text;
+  const code = await main(
+    argv,
+    {
+      out: (text) => {
+        out += text;
+      },
+      err: (text) => {
+        err += text;
+      },
+      env: { HOME: env.dir, METER_LOCK_DIR: env.dir, METER_NOW: now },
     },
-    err: (text) => {
-      err += text;
-    },
-    env: { HOME: env.dir, METER_LOCK_DIR: env.dir, METER_NOW: now },
-  });
+    registry,
+  );
   return { code, out, err };
 }
 

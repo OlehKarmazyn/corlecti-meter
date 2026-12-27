@@ -97,21 +97,25 @@ function textsOnce(db: DatabaseSync): void {
   const insert = db.prepare(
     `INSERT INTO request_rows (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`,
   );
-  for (const row of db.prepare("SELECT * FROM requests ORDER BY id").iterate()) {
-    const texts = REQUEST_TEXTS.map((name) => {
-      const text = keptText(name, row);
-      return text === null ? null : textId(db, text);
-    });
-    insert.run(
-      ...[
-        row.id,
-        row.message_id,
-        row.request_key,
-        row.ts_utc,
-        ...REQUEST_SUMS.map((column) => row[column]),
-      ].map((value) => value as string | number),
-      ...texts,
-    );
+  // in pages, not with `iterate()`: node:sqlite of Node 22.15 can finalize a statement under its own iterator
+  const page = db.prepare("SELECT * FROM requests WHERE id > ? ORDER BY id LIMIT 5000");
+  for (let rows = page.all(0); rows.length > 0; rows = page.all(Number(rows.at(-1)?.id))) {
+    for (const row of rows) {
+      const texts = REQUEST_TEXTS.map((name) => {
+        const text = keptText(name, row);
+        return text === null ? null : textId(db, text);
+      });
+      insert.run(
+        ...[
+          row.id,
+          row.message_id,
+          row.request_key,
+          row.ts_utc,
+          ...REQUEST_SUMS.map((column) => row[column]),
+        ].map((value) => value as string | number),
+        ...texts,
+      );
+    }
   }
   db.exec("DROP TABLE requests");
   for (const statement of [...INDEXES_V11, VIEW_V11, ...SUMMARY_TABLE]) db.exec(statement);

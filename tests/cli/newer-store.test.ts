@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
+import { syncCommand } from "../../src/cli/sync.js";
 import { SCHEMA_VERSION } from "../../src/store/schema.js";
 import { type Env, ingestFixtures, run, tempEnv } from "./rollup-helpers.js";
 
@@ -29,7 +30,9 @@ for (const zone of ["UTC", undefined]) {
     const before = readFileSync(join(env.dir, "status.json"), "utf8");
     outgrow(env);
 
-    const result = await run(["sync", "--scheduled", ...flags], env, "2026-10-09T18:00:00Z");
+    // long after boot, whatever machine runs the test: a job just after boot reads nothing and says nothing
+    const registry = [syncCommand({ uptimeSeconds: () => 86400 })];
+    const result = await run(["sync", "--scheduled", ...flags], env, "2026-10-09T18:00:00Z", registry);
 
     assert.equal(result.code, 1);
     assert.ok(result.err.trimEnd().endsWith(SAID), result.err);

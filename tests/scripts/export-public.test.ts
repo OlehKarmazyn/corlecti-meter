@@ -10,7 +10,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir, userInfo } from "node:os";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 
@@ -107,11 +107,16 @@ function source(): string {
   return dir;
 }
 
-function exportRun(src: string, args: string[], home = mkdtempSync(join(tmpdir(), "meter-export-home-"))) {
+function exportRun(
+  src: string,
+  args: string[],
+  home = mkdtempSync(join(tmpdir(), "meter-export-home-")),
+  path = process.env.PATH,
+) {
   return spawnSync("bash", [join(src, "scripts", "export-public.sh"), ...args], {
     encoding: "utf8",
     cwd: tmpdir(),
-    env: { PATH: process.env.PATH, HOME: home },
+    env: { PATH: path, HOME: home },
   });
 }
 
@@ -431,12 +436,15 @@ test("export: the notes of a release are the changelog of its version alone", ()
 });
 
 test("export: the user name of this machine is a private word: exit 1, no commit, not printed", () => {
-  const name = userInfo().username;
+  // a made-up user: the script leaves a short or generic name out ("runner" on CI), so the machine's own would not do
+  const name = "wilhelmina";
+  const bin = mkdtempSync(join(tmpdir(), "meter-export-bin-"));
+  writeFileSync(join(bin, "id"), `#!/bin/sh\necho ${name}\n`, { mode: 0o755 });
   const src = source();
   write(src, "docs/architecture.md", `# Architecture\n\nby ${name}\n`);
   commitAll(src, "a leak");
   const out = outDir();
-  const ran = exportRun(src, ["--no-gate", "--out", out]);
+  const ran = exportRun(src, ["--no-gate", "--out", out], undefined, `${bin}:${process.env.PATH}`);
   assert.equal(ran.status, 1);
   assert.ok(ran.stdout.includes("docs/architecture.md:3: private id\n"), ran.stdout);
   assert.equal(hasCommit(out), false);

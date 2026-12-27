@@ -276,9 +276,9 @@ export function sessionsBeginning(db: DatabaseSync, beginning: string): string[]
   return db
     .prepare(
       `SELECT text AS session_id FROM texts
-       WHERE substr(text, 1, length(?1)) = ?1 AND id IN (SELECT session_text FROM usage_quarters)`,
+       WHERE substr(text, 1, length(?)) = ? AND id IN (SELECT session_text FROM usage_quarters)`,
     )
-    .all(beginning)
+    .all(beginning, beginning)
     .map((row) => String(row.session_id));
 }
 

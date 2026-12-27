@@ -97,10 +97,10 @@ function sameReads(store: Store, rng: Rng, label: string): void {
   for (const beginning of [ids[0] ?? "s", "s", "fork", "next", "nothing"]) {
     const found = store.db
       .prepare(
-        `SELECT session_id FROM sessions WHERE substr(session_id, 1, length(?1)) = ?1
-         UNION SELECT session_id FROM requests WHERE substr(session_id, 1, length(?1)) = ?1 ORDER BY session_id`,
+        `SELECT session_id FROM sessions WHERE substr(session_id, 1, length(?)) = ?
+         UNION SELECT session_id FROM requests WHERE substr(session_id, 1, length(?)) = ? ORDER BY session_id`,
       )
-      .all(beginning)
+      .all(beginning, beginning, beginning, beginning)
       .map((row) => String(row.session_id));
     assert.deepEqual(findSessions(store, beginning), found.includes(beginning) ? [beginning] : found, label);
   }

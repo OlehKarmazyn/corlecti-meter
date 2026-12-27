@@ -11,8 +11,9 @@ import { readOwners } from "./turns.js";
 /** The sessions the store knows whose id begins with these letters, or the one that has exactly this id. */
 export function findSessions(reader: Reader, beginning: string): string[] {
   const recorded = reader.db
-    .prepare("SELECT session_id FROM sessions WHERE substr(session_id, 1, length(?1)) = ?1")
-    .all(beginning)
+    // the value twice, not `?1`: node:sqlite of Node 22.15 cannot bind a numbered placeholder
+    .prepare("SELECT session_id FROM sessions WHERE substr(session_id, 1, length(?)) = ?")
+    .all(beginning, beginning)
     .map((row) => String(row.session_id));
   const ids = [...new Set([...recorded, ...sessionsBeginning(reader.db, beginning)])].sort();
   return ids.includes(beginning) ? [beginning] : ids;
